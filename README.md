@@ -10,6 +10,11 @@
 | [dijajah_350_tahun.mp4](assets/dijajah_350_tahun.mp4) | 9:16 · 1:40 · subtitle EN + 中文 | Arsip + Peta Google-style (mode debat) |
 | [danau_toba_16x9.mp4](assets/danau_toba_16x9.mp4) | 16:9 · 19 dtk · subtitle EN + 中文 | Malam Sinematik + Peta |
 
+## 10 preset siap pilih
+![Galeri preset](assets/preset-gallery.png)
+
+Pilih preset (`arsip`, `songket`, `peta`, `neon`, `fakta-ceria`, `sinematik`, `komik`, `cat-air`, `kartun`, `3d`), tulis isi per scene, dan animasinya tersusun otomatis. Tipe scene yang tersedia: hook, judul, kartu fakta, angka berjalan, daftar, kutipan, perbandingan, timeline, peta, dan CTA. Detail di [`presets.md`](skills/motion-format-saddam/references/presets.md).
+
 ## Yang membuatnya beda
 Teknik yang biasanya butuh Krita, OpenToonz, Synfig, Clip Studio Paint, TVPaint, Moho, Toon Boom Harmony, Blender, atau After Effects, di sini ditiru dalam kode supaya bisa dikerjakan lewat chat. Ini bukan pengganti aplikasi-aplikasi tersebut, dan tidak menghasilkan file proyek mereka.
 
@@ -73,6 +78,8 @@ skills/motion-format-saddam/
     map.mjs                peta asli (Natural Earth) -> map.json
     mk3d.js                modul 3D (three.js)
     render.py              HTML -> MP4 (Playwright + ffmpeg)
+    presets.js             10 preset gaya
+    build_scene.py         storyboard.json + preset -> scene.html
   references/              preset gaya, prinsip motion, mode fakta, subtitle, integrasi
   examples/                contoh scene lengkap
 docs/index.html            Prompt Builder

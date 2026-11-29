@@ -1,6 +1,6 @@
 ---
 name: motion-format-saddam
-description: Buat video motion graphics MP4 dari chat (9:16 TikTok/Reels/Shorts atau 16:9 YouTube) lengkap dengan VO gratis Edge-TTS, musik & SFX otomatis, subtitle multi-bahasa, peta asli gaya Google Maps, dan art direction per topik. Pakai saat diminta bikin video motion, explainer, fakta, sejarah, peta rute, atau video debat.
+description: Buat video motion graphics MP4 dari chat (9:16 TikTok/Reels/Shorts atau 16:9 YouTube) lengkap dengan VO gratis Edge-TTS, musik & SFX otomatis, subtitle multi-bahasa, peta asli gaya Google Maps, dan 10 preset gaya siap pilih. Pakai saat diminta bikin video motion, explainer, fakta, sejarah, peta rute, atau video debat.
 ---
 
 # Motion Format Saddam v2
@@ -14,7 +14,8 @@ Alurnya: ide → naskah → VO → art direction → animasi HTML → render per
 - `scripts/map.mjs`: peta asli dari data Natural Earth
 - `scripts/mk3d.js`: modul 3D (three.js): model, lampu, bayangan, toon shading, kamera
 - `scripts/render.py`: HTML → MP4
-- `references/`: `styles.md` (contoh art direction), `motion-principles.md` (easing, timing, area aman), `fact-mode.md` (riset & anti-overclaim), `subtitles.md`, `integrations.md`, `animation-toolkit.md` (frame-by-frame, morph, rig tulang/IK, 3D, efek ala AE, komik, lip sync, multiplane, kuas cat)
+- `scripts/presets.js` + `scripts/build_scene.py`: **10 preset siap pilih**, `storyboard.json` → `scene.html` otomatis
+- `references/`: `presets.md` (daftar preset & format storyboard), `styles.md` (contoh art direction), `motion-principles.md` (easing, timing, area aman), `fact-mode.md` (riset & anti-overclaim), `subtitles.md`, `integrations.md`, `animation-toolkit.md` (frame-by-frame, morph, rig tulang/IK, 3D, efek ala AE, komik, lip sync, multiplane, kuas cat)
 - `examples/`: contoh scene lengkap
 
 Kalau folder `scripts/` tidak ada (skill dipasang hanya dari SKILL.md), ambil dulu: `git clone --depth 1 https://github.com/indham2119/motion-format-saddam /tmp/mfs`, lalu pakai `/tmp/mfs/skills/motion-format-saddam` sebagai `<SKILL>`. Kalau clone gagal, tulis `render.py` dari kode di bagian paling bawah, lalu kerjakan sisanya secara manual (edge-tts + ffmpeg).
@@ -30,7 +31,7 @@ Yang sudah dijawab user tidak perlu ditanyakan lagi. Kalau tidak dijawab, pakai 
 - Format: **9:16** (1080x1920, default) atau 16:9 (1920x1080) · Durasi: **30 dtk** / 60 / 90
 - Suara: **id-ID-ArdiNeural** / id-ID-GadisNeural / en-US-GuyNeural / en-US-JennyNeural (channel Fact) / tanpa VO
 - Subtitle: tidak ada / bahasa VO / bahasa lain (EN, 中文, dst., maksimal 3)
-- Gaya visual: **jangan ditawarkan sebagai preset tetap.** Default-nya art direction yang diturunkan dari topik (langkah 2b). User boleh menyebut referensi ("kayak Kurzgesagt", "ala koran lama", "seperti video Sriwijaya kemarin"), dan itu yang dipakai.
+- **Preset gaya** (tawarkan sebagai pilihan; lihat `references/presets.md`): `arsip` Arsip/Konspirasi · `songket` Songket Emas · `peta` Peta Google-style · `neon` Neon Showcase · `fakta-ceria` Fakta Ceria · `sinematik` Malam Sinematik · `komik` Komik & Manga · `cat-air` Lukisan Cat Air · `kartun` Kartun Maskot (lip sync) · `3d` 3D Toon · **Custom** (art direction khusus, langkah 2b). AskUserQuestion maksimal 4 opsi: tampilkan 3 preset yang paling cocok dengan topik + "Custom". User tetap bisa mengetik nama preset lain. Kalau user sudah menyebut preset, langsung pakai.
 
 ## 2. Riset & naskah
 - Topik fakta/sejarah/sains: **ikuti `references/fact-mode.md`** (riset web wajib, `sumber.md`, checklist anti-overclaim). Untuk topik yang diperdebatkan, pakai format debat.
@@ -39,8 +40,8 @@ Yang sudah dijawab user tidak perlu ditanyakan lagi. Kalau tidak dijawab, pakai 
 - **Kirim naskah ke user dulu** (VO + terjemahan subtitle + rencana visual per scene) sebelum render, kecuali user minta langsung jadi.
 - Tulis `naskah.txt` (`s01|teks VO` per baris) dan `subs.json` kalau ada subtitle (`references/subtitles.md`).
 
-## 2b. Art direction (WAJIB, ini yang membuat video tidak generik)
-Sebelum menulis HTML, tulis `style.md` singkat (5–8 baris) yang diturunkan dari topik:
+## 2b. Art direction (untuk pilihan Custom)
+Kalau user memilih preset, langkah ini dilewati dan langsung ke langkah 5A. Kalau Custom: sebelum menulis HTML, tulis `style.md` singkat (5–8 baris) yang diturunkan dari topik:
 - **Konsep visual / metafora**: satu ide yang mengikat semua scene. Contoh: madu → sel heksagon & tetesan; Romawi → batu, serif terukir, terakota; luar angkasa → grid bintang, orbit garis tipis; mitos sejarah → arsip, stempel, kartu indeks.
 - **Palet**: 1 latar, 1 teks, 1 aksen, 1 aksen kedua, diambil dari dunia topiknya. **Jangan pakai palet yang sama dengan video sebelumnya di chat ini.**
 - **Tipografi**: 1 font display berkarakter + 1 font body (Google Fonts via `<link>`, atau font lokal dari `fc-list` kalau offline). Jangan `system-ui`/Arial.
@@ -61,7 +62,14 @@ node <SKILL>/scripts/map.mjs map-config.json    # bbox, extent, canvas, points -
 ```
 Masukkan `map.json.land` & `.borders` ke `<path>` SVG, lalu `pts` untuk pin, rute, dan label. Cek anakronisme nama tempat (misalnya 1596 → "Jakarta", bukan "Batavia").
 
-## 5. Bangun scene.html dengan motion-kit
+## 5A. Bangun dengan preset (paling cepat)
+Tulis `storyboard.json` (tipe scene: hook, title, card, number, list, quote, compare, timeline, map, cta), lalu:
+```bash
+python3 <SKILL>/scripts/build_scene.py storyboard.json --preset <nama> [--format 16:9]
+```
+Hasilnya `scene.html` siap render. Format lengkap ada di `references/presets.md`. Kalau ada scene yang butuh adegan khusus, edit `scene.html` hasil build dengan motion-kit (langkah 5B).
+
+## 5B. Bangun custom dengan motion-kit
 Satu `<div class="s" id="s01">` per scene (absolute, inset 0), dibungkus `<div id="world">` supaya efek shake jalan.
 ```html
 <script src="motion-kit.js"></script><script>
@@ -92,7 +100,7 @@ ffmpeg -i out.mp4 -vf "fps=1/3,scale=200:-1,tile=8x3" sheet.png             # li
 - **Preview di browser:** buka `scene.html#player` (play, scrub, penanda scene, audio). Berguna untuk user yang ingin melihat sebelum render.
 - Sebelum render penuh, cek dulu beberapa frame (screenshot `renderFrame(t)` dengan Playwright; tunggu dengan `wait_for_function('!!window.renderFrame')`, bukan `'window.renderFrame'`, karena Playwright akan memanggil fungsinya).
 - Contact sheet: tidak ada teks terpotong atau keluar area aman, tidak bertabrakan dengan subtitle, tidak ada frame kosong, durasi sama dengan audio.
-- **Cek anti-generik.** Kalau satu saja jawabannya "ya", perbaiki dulu:
+- **Cek anti-generik** (wajib untuk Custom; untuk preset cukup cek variasi tipe scene). Kalau satu saja jawabannya "ya", perbaiki dulu:
   - Apakah semua frame terlihat seperti template teks di latar polos?
   - Apakah ada >2 scene berturut-turut dengan layout yang sama?
   - Kalau logo/channel ditutup, apakah orang tidak bisa menebak topiknya dari visual saja?

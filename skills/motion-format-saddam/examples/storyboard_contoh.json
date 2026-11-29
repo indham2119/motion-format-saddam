@@ -1,0 +1,11 @@
+{"preset":"arsip","format":"9:16","scenes":[
+ {"id":"s01","type":"hook","kicker":"Fakta sejarah","title":"Dijajah *350 tahun*?","stamp":"MITOS?"},
+ {"id":"s02","type":"card","label":"1908","title":"Klungkung jatuh","text":"Bali termasuk wilayah *terakhir* yang ditaklukkan."},
+ {"id":"s03","type":"number","from":350,"to":37,"suffix":" tahun","label":"versi *Resink*"},
+ {"id":"s04","type":"list","title":"Tiga hal penting","items":["Datang *1596*","VOC *1602*","Merdeka *1945*"]},
+ {"id":"s05","type":"quote","quote":"Kami sudah *300 tahun* di sini.","by":"Gubernur Jenderal de Jonge"},
+ {"id":"s06","type":"compare","left":{"title":"Hukum","text":"Banyak kerajaan masih merdeka."},"right":{"title":"Ekonomi","text":"Kekayaan diperas sejak 1596."}},
+ {"id":"s07","type":"timeline","items":[["1596","de Houtman tiba"],["1619","Batavia berdiri"],["1908","Klungkung jatuh"],["1945","Merdeka"]]},
+ {"id":"s08","type":"map","title":"Aceh & Klungkung","map":"map.json","pins":[["aceh","Aceh"],["klungkung","Klungkung"]],"route":true},
+ {"id":"s09","type":"title","title":"Jadi, *yang mana*?","sub":"Tergantung arti kata dijajah"},
+ {"id":"s10","type":"cta","title":"Menurutmu?","sub":"Tulis di komentar","handle":"@pengetahuanumum"}]}

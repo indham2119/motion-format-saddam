@@ -73,7 +73,7 @@ footer{color:var(--mute);font-size:14px}
   <div class="chips" id="ideas"></div></fieldset>
  <fieldset><legend>Format</legend><div class="opts" data-name="format"></div></fieldset>
  <fieldset><legend>Durasi</legend><div class="opts" data-name="dur"></div></fieldset>
- <fieldset><legend>Gaya visual</legend><div class="opts" data-name="style"></div></fieldset>
+ <fieldset><legend>Preset gaya <small>10 preset siap pakai</small></legend><div class="opts" data-name="style"></div></fieldset>
  <fieldset><legend>Mode isi <small>fakta &amp; debat memakai riset web + daftar sumber</small></legend><div class="opts" data-name="mode"></div></fieldset>
  <fieldset><legend>Suara</legend><div class="opts" data-name="voice"></div></fieldset>
  <fieldset><legend>Subtitle <small>pilih maksimal 3</small></legend><div class="opts" data-name="subs" data-multi="3"></div></fieldset>
@@ -111,7 +111,7 @@ github.com/indham2119/motion-format-saddam</pre></div>
 const O={
  format:[['9:16','9:16','TikTok · Reels · Shorts'],['16:9','16:9','YouTube']],
  dur:[['30','30 dtk'],['45','45 dtk'],['60','60 dtk'],['90','90 dtk']],
- style:[['auto','Auto','sesuai topik'],['Arsip / Konspirasi','Arsip'],['Songket Emas','Songket Emas'],['Peta Google-style','Peta asli'],['Neon Showcase','Neon'],['Fakta Ceria','Fakta Ceria'],['Malam Sinematik','Malam Sinematik']],
+ style:[['auto','Auto','pilihkan'],['arsip','Arsip'],['songket','Songket Emas'],['peta','Peta'],['neon','Neon'],['fakta-ceria','Fakta Ceria'],['sinematik','Sinematik'],['komik','Komik'],['cat-air','Cat Air'],['kartun','Kartun Maskot'],['3d','3D Toon'],['custom','Custom','art direction khusus']],
  mode:[['biasa','Biasa'],['fakta','Fakta','riset + sumber'],['debat','Debat','dua sisi']],
  voice:[['id-ID-ArdiNeural','Ardi','ID pria'],['id-ID-GadisNeural','Gadis','ID wanita'],['en-US-GuyNeural','Guy','EN pria'],['en-US-JennyNeural','Jenny','EN wanita'],['none','Tanpa VO']],
  subs:[['none','Tanpa subtitle'],['Indonesia','Indonesia'],['Inggris','English'],['Mandarin','中文'],['Jepang','日本語'],['Arab','العربية']],
@@ -119,7 +119,7 @@ const O={
  flow:[['draft','Kirim naskah dulu'],['direct','Langsung render']]
 };
 const DEF={format:'9:16',dur:'30',style:'auto',mode:'biasa',voice:'id-ID-ArdiNeural',subs:['none'],mood:'auto',flow:'draft',topic:'',notes:''};
-const IDEAS=[['Danau Toba','Kenapa Danau Toba terbentuk?','fakta','Peta Google-style'],['350 tahun dijajah?','Indonesia dijajah Belanda 350 tahun: benar atau mitos?','debat','Arsip / Konspirasi'],['Sriwijaya','Sriwijaya, kerajaan besar yang namanya sempat hilang','fakta','Songket Emas'],['Gurita 3 jantung','Kenapa gurita punya tiga jantung?','fakta','Fakta Ceria'],['Rute Lintas Sumatera','Rute perjalanan darat Lintas Sumatera dari Bakauheni ke Banda Aceh','biasa','Peta Google-style']];
+const IDEAS=[['Danau Toba','Kenapa Danau Toba terbentuk?','fakta','peta'],['350 tahun dijajah?','Indonesia dijajah Belanda 350 tahun: benar atau mitos?','debat','arsip'],['Sriwijaya','Sriwijaya, kerajaan besar yang namanya sempat hilang','fakta','songket'],['Gurita 3 jantung','Kenapa gurita punya tiga jantung?','fakta','fakta-ceria'],['Kenapa langit biru?','Kenapa langit berwarna biru? (untuk anak-anak)','fakta','kartun']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem('mfs-pb')||'{}'))}catch(e){st={...DEF}}
 const $=id=>document.getElementById(id);
@@ -133,7 +133,7 @@ function build(){
  L.push(`Pakai skill motion-format-saddam.`);
  L.push(`Buatkan video motion ${st.format} (${st.format==='9:16'?'vertikal untuk TikTok/Reels/Shorts':'horizontal untuk YouTube'}), durasi sekitar ${st.dur} detik, tentang:`);
  L.push(`"${t}"`);L.push('');
- L.push(`- Gaya visual: ${st.style==='auto'?'pilihkan preset yang paling cocok dengan topik':st.style}`);
+ L.push(`- Preset gaya: ${st.style==='auto'?'pilihkan preset yang paling cocok dengan topik':st.style==='custom'?'custom (buat art direction khusus dari topik)':st.style+' ('+label('style',st.style)+')'}`);
  L.push(`- Suara: ${st.voice==='none'?'tanpa voiceover (teks dan musik saja)':st.voice+' (Edge-TTS)'}`);
  const subs=st.subs.filter(s=>s!=='none');L.push(`- Subtitle: ${subs.length?subs.join(' + ')+(subs.length>1?' (tampil bersamaan)':''):'tidak perlu'}`);
  L.push(`- Musik latar: ${st.mood==='auto'?'pilihkan mood yang cocok':st.mood==='none'?'tanpa musik':st.mood}, plus SFX transisi`);
