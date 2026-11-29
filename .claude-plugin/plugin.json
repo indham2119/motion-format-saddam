@@ -1,7 +1,7 @@
 {
   "name": "motion-format-saddam",
-  "version": "1.1.0",
-  "description": "Buat video motion graphics MP4 dari chat (9:16/16:9): naskah, animasi HTML dirender per frame, voiceover Edge-TTS, caption.",
+  "version": "2.0.0",
+  "description": "Video motion graphics MP4 dari chat: VO gratis Edge-TTS, musik & SFX otomatis, subtitle multi-bahasa, peta asli gaya Google Maps, 6 preset gaya, mode fakta anti-overclaim.",
   "author": { "name": "Saddam Ramadhan", "url": "https://github.com/indham2119" },
   "repository": "https://github.com/indham2119/motion-format-saddam",
   "license": "MIT",

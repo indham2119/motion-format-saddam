@@ -1,0 +1,177 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06080f;font-family:'Inter Display','Inter',sans-serif;color:#fff}
+#bg{position:absolute;inset:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.55}
+.s{position:absolute;inset:0;opacity:0;overflow:hidden}
+svg{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.chip{position:absolute;left:50%;top:270px;transform:translateX(-50%);padding:14px 34px;border-radius:60px;font-weight:800;font-size:38px;letter-spacing:3px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);white-space:nowrap}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;letter-spacing:-2px;line-height:1.02}
+.grad{background:linear-gradient(90deg,#7cf5ff,#a78bfa,#ff6bd6,#ffd166);background-size:300% 100%;-webkit-background-clip:text;color:transparent}
+.gold{font-family:'Cardo',serif;background:linear-gradient(100deg,#b8872c 0%,#ffe7a3 45%,#fff6d8 50%,#ffe7a3 55%,#b8872c 100%);background-size:300% 100%;-webkit-background-clip:text;color:transparent}
+#cap{position:absolute;left:70px;right:70px;top:1360px;text-align:center;font-weight:800;font-size:52px;line-height:1.25}
+#cap .w{display:inline-block;opacity:0;margin:0 6px}
+#cap .k{color:#ffd166}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay}
+#flash{position:absolute;inset:-200px;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%);opacity:0}
+/* s1 chat */
+.phone{position:absolute;left:140px;top:400px;width:800px;height:860px;border-radius:60px;background:#111522;border:3px solid #2a3148;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.bub{position:absolute;right:50px;top:120px;max-width:620px;background:linear-gradient(135deg,#6d5dfc,#a78bfa);padding:30px 36px;border-radius:40px 40px 10px 40px;font-size:42px;font-weight:600;line-height:1.3}
+.inp{position:absolute;left:40px;right:40px;bottom:40px;height:110px;border-radius:55px;background:#1b2133;display:flex;align-items:center;padding:0 40px;font-size:36px;color:#7d86a3}
+.send{position:absolute;right:16px;top:15px;width:80px;height:80px;border-radius:50%;background:#ffd166}
+.reply{position:absolute;left:50px;top:420px;width:460px;height:300px;border-radius:30px;background:#0b0f1a;border:2px solid #333b55;overflow:hidden}
+.strike{position:relative;display:inline-block}
+.strike:after{content:'';position:absolute;left:-6px;right:-6px;top:52%;height:10px;background:#ff4d6d;transform-origin:left;transform:scaleX(var(--k,0));border-radius:5px}
+/* s2 cards */
+.card{position:absolute;left:150px;width:780px;height:180px;border-radius:36px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:40px;padding:0 50px;font-size:58px;font-weight:800}
+.ic{width:100px;height:100px;border-radius:28px;display:flex;align-items:center;justify-content:center;background:#1b2133}
+.ic svg{position:static;width:60px;height:60px}
+</style></head><body>
+<div id="bg"><div class="blob" id="bA" style="width:900px;height:900px;background:#4f46e5"></div><div class="blob" id="bB" style="width:800px;height:800px;background:#db2777"></div><div class="blob" id="bC" style="width:700px;height:700px;background:#0891b2"></div></div>
+
+<div class="s" id="s1">
+ <div class="phone" id="phone"><div class="bub" id="bub"><span id="typed"></span><span id="caret">|</span></div>
+  <div class="reply" id="reply"><svg viewBox="0 0 460 300" style="width:460px;height:300px"><rect width="460" height="300" fill="#0d1b2a"/><g id="miniOcto" fill="#ff6b8b"><ellipse cx="230" cy="120" rx="60" ry="55"/><path d="M190 160 Q170 210 150 240 M215 168 Q210 220 200 250 M245 168 Q250 220 260 250 M270 160 Q290 210 310 240" stroke="#ff6b8b" stroke-width="16" stroke-linecap="round" fill="none"/></g><rect x="0" y="288" width="460" height="12" fill="#222"/><rect id="miniBar" x="0" y="288" width="0" height="12" fill="#ffd166"/></svg></div>
+  <div class="inp">Ketik ide videomu…<div class="send" id="send"></div></div></div>
+ <div class="big" id="h1" style="top:225px;font-size:120px"><span class="grad">Dibuat dari CHAT</span></div>
+</div>
+
+<div class="s" id="s2">
+ <div class="big" style="top:250px;font-size:96px" id="t2">Ketik ide <span class="grad">→ jadi video</span></div>
+ <svg><path id="line2" d="M240 560 V1180" stroke="url(#lg)" stroke-width="10" stroke-linecap="round" fill="none"/><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cf5ff"/><stop offset="1" stop-color="#ff6bd6"/></linearGradient></defs></svg>
+ <div class="card" style="top:470px" data-i="0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="#7cf5ff" stroke-width="2.2"/></svg></div>Naskah</div>
+ <div class="card" style="top:690px" data-i="1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#a78bfa"/></svg></div>Suara<svg viewBox="0 0 300 100" style="position:static;width:300px;height:100px;margin-left:auto"><g id="wave"></g></svg></div>
+ <div class="card" style="top:910px" data-i="2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" fill="#ff6bd6"/></svg></div>Animasi</div>
+ <div class="card" style="top:1130px" data-i="3"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#ffd166"/></svg></div>MP4<div style="margin-left:auto;width:260px;height:20px;border-radius:10px;background:#222a3d;overflow:hidden"><div id="prog" style="height:100%;width:0;background:linear-gradient(90deg,#7cf5ff,#ffd166)"></div></div></div>
+</div>
+
+<div class="s" id="s3" style="background:radial-gradient(circle at 50% 40%,#16314f,#0a1424 70%)">
+ <div class="chip">GAYA: FAKTA UNIK</div>
+ <svg><g id="hearts"></g><g id="octo3" fill="#ff6b8b" style="transform-origin:540px 560px"><ellipse cx="540" cy="520" rx="130" ry="120"/><g stroke="#ff6b8b" stroke-width="34" stroke-linecap="round" fill="none" id="tents"><path d="M450 600 Q410 700 360 760"/><path d="M500 620 Q490 720 470 790"/><path d="M580 620 Q590 720 610 790"/><path d="M630 600 Q670 700 720 760"/></g><circle cx="495" cy="510" r="24" fill="#fff"/><circle cx="585" cy="510" r="24" fill="#fff"/><circle cx="500" cy="515" r="12" fill="#0d1b2a"/><circle cx="590" cy="515" r="12" fill="#0d1b2a"/></g></svg>
+ <div class="big" id="t3" style="top:1090px;font-size:92px">Gurita punya <span style="color:#ffd166">3</span> jantung</div>
+</div>
+
+<div class="s" id="s4"><div id="tex4" style="position:absolute;inset:-60px;background-size:cover"></div>
+ <svg><g id="bord4"></g><g id="surya" style="transform-origin:540px 760px"></g></svg>
+ <div class="chip" style="background:rgba(109,20,40,.7);border-color:#d9a648;color:#ffd36b">GAYA: SEJARAH</div>
+ <div class="big gold" id="t4" style="top:1080px;font-size:170px;font-weight:700;letter-spacing:0">Majapahit</div>
+ <div class="big" id="t4b" style="top:1270px;font-size:52px;letter-spacing:12px;color:#ffd36b;font-weight:700">BERDIRI 1293</div>
+</div>
+
+<div class="s" id="s5" style="background:#0b1a33">
+ <svg><defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="rgba(124,245,255,.08)" stroke-width="2"/></pattern></defs><rect width="1080" height="1920" fill="url(#grid)"/>
+ <path d="M60 760 C140 700 260 720 340 730 C430 740 520 760 610 770 C700 780 800 790 880 800 C950 810 1010 840 1030 880 C980 920 900 920 820 915 C720 905 620 900 520 890 C420 880 320 870 220 860 C140 850 80 830 60 760Z" fill="#1f6f54" stroke="#7cf5ff" stroke-width="4"/>
+ <path id="route5" d="M150 790 C250 800 300 830 360 840 C450 850 520 860 590 860 C680 860 780 850 900 860" fill="none" stroke="#ffd166" stroke-width="10" stroke-linecap="round" style="filter:drop-shadow(0 0 12px #ffb020)"/>
+ <g id="pins"></g><circle id="dot5" r="18" fill="#fff" style="filter:drop-shadow(0 0 18px #fff)"/></svg>
+ <div class="chip">GAYA: PETA RUTE</div>
+ <div class="big" id="t5" style="top:1060px;font-size:120px">Keliling <span class="grad">Jawa</span></div>
+</div>
+
+<div class="s" id="s6" style="background:#0a0c14">
+ <div class="chip">GAYA: DATA &amp; GRAFIK</div>
+ <svg><g id="bars"></g><path id="trend" fill="none" stroke="#7cf5ff" stroke-width="8" stroke-linecap="round" style="filter:drop-shadow(0 0 10px #7cf5ff)"/><path d="M140 1150 H960" stroke="#333b55" stroke-width="4"/></svg>
+ <div class="big" style="top:400px;font-size:64px;color:#9aa4c4;font-weight:700">Contoh grafik · data fiktif</div>
+ <div class="big grad" id="num6" style="top:470px;font-size:150px">0</div>
+</div>
+
+<div class="s" id="s7">
+ <div id="frame7" style="position:absolute;left:50%;top:760px;border:8px solid #fff;border-radius:40px;transform:translate(-50%,-50%);box-shadow:0 0 80px rgba(167,139,250,.6);display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04)">
+  <div id="ratio7" class="grad" style="font-weight:900;font-size:130px">9:16</div></div>
+ <div class="big" id="t7" style="top:1150px;font-size:66px;color:#cfd6ee;font-weight:800">TikTok · Reels · Shorts</div>
+</div>
+
+<div class="s" id="s8">
+ <div class="big" id="t8a" style="top:280px;font-size:104px">Mau buat video<br><span class="grad">seperti ini?</span></div>
+ <div id="card8" style="position:absolute;left:90px;right:90px;top:620px;padding:50px;border-radius:44px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.2);box-shadow:0 0 0 0 #a78bfa">
+  <div style="font-size:40px;color:#9aa4c4;font-weight:700;letter-spacing:4px">SKILL CLAUDE · GRATIS</div>
+  <div style="font-size:68px;font-weight:900;margin:14px 0 6px;white-space:nowrap" class="grad">motion-format-saddam</div>
+  <div style="font-size:38px;color:#cfd6ee;font-weight:600">github.com/indham2119/motion-format-saddam</div><div style="font-size:30px;color:#9aa4c4;margin-top:14px">Suara otomatis: Claude Code / Claude desktop di komputer sendiri</div>
+  <div style="margin-top:40px;background:#05070c;border-radius:24px;padding:30px;font-family:'DejaVu Sans Mono',monospace;font-size:30px;color:#7cf5ff;min-height:150px;line-height:1.5"><span style="color:#ff6bd6">❯ </span><span id="cmd"></span><span id="caret8">▍</span></div>
+ </div>
+ <div id="badge8" style="position:absolute;left:50%;top:1290px;transform:translateX(-50%);background:#ffd166;color:#0a0c14;font-weight:900;font-size:56px;padding:22px 60px;border-radius:70px;white-space:nowrap">Pasang sekarang →</div>
+</div>
+
+<div id="cap"></div><canvas id="grain" width="540" height="960" style="width:1080px;height:1920px"></canvas><div id="flash"></div>
+<script>
+const P=[{"id": "s1", "a": 0.0, "b": 6.432, "voDur": 5.832}, {"id": "s2", "a": 6.432, "b": 14.472, "voDur": 7.44}, {"id": "s3", "a": 14.472, "b": 19.072, "voDur": 3.672}, {"id": "s4", "a": 19.072, "b": 24.072, "voDur": 4.32}, {"id": "s5", "a": 24.072, "b": 28.472, "voDur": 2.64}, {"id": "s6", "a": 28.472, "b": 32.872, "voDur": 2.952}, {"id": "s7", "a": 32.872, "b": 38.972, "voDur": 5.4}, {"id": "s8", "a": 38.972, "b": 48.188, "voDur": 6.216}];window.DURATION=48.188;
+const VO=["Video ini dibuat cuma dari |chat.| Tanpa After Effects, tanpa edit manual.","Cukup ketik idenya. Claude menulis |naskah,| mengisi |suara,| lalu menganimasikan semuanya jadi |MP4.|","Mau video |fakta unik?| Bisa.","Kisah |sejarah Nusantara| yang megah? Bisa juga.","Peta |rute perjalanan| keliling pulau?","Sampai |data dan grafik| yang bergerak hidup.","|Vertikal| untuk TikTok, Reels, dan Shorts, atau |horizontal| untuk YouTube.","Mau buat video seperti ini? Pasang skill |motion-format-saddam,| gratis di GitHub."];
+let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,back=x=>{const c=1.6;x=x-1;return 1+(c+1)*x*x*x+c*x*x};
+// grain frames
+const gc=grain.getContext('2d'),G=[];for(let f=0;f<6;f++){const im=gc.createImageData(540,960);for(let i=0;i<im.data.length;i+=4){const v=rnd()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}G.push(im)}
+// s2 wave
+let wv='';for(let i=0;i<30;i++)wv+=`<rect x="${i*10}" y="40" width="6" height="20" rx="3" fill="#a78bfa"/>`;wave.innerHTML=wv;
+// hearts
+const HP='M50 88C20 65 0 45 0 28 0 12 12 0 27 0c11 0 19 7 23 15C54 7 62 0 73 0c15 0 27 12 27 28 0 17-20 37-50 60Z';
+hearts.innerHTML=[0,1,2].map(i=>`<g transform="translate(${300+i*180},880)"><path class="hrt" d="${HP}" fill="#ff4d6d" transform="scale(1.4)" style="transform-box:fill-box;transform-origin:center"/></g>`).join('');
+// s4 texture + border + surya
+(function(){const c=document.createElement('canvas');c.width=1200;c.height=2040;const x=c.getContext('2d');x.fillStyle='#5a2a1c';x.fillRect(0,0,1200,2040);const d=x.getImageData(0,0,1200,2040);for(let i=0;i<d.data.length;i+=4){const n=(rnd()-.5)*34;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}x.putImageData(d,0,0);x.globalAlpha=.1;for(let y=0;y<2040;y+=6){x.strokeStyle=y%12?'#000':'#fff';x.beginPath();x.moveTo(0,y);x.lineTo(1200,y);x.stroke()}tex4.style.backgroundImage=`url(${c.toDataURL('image/jpeg',.9)})`})();
+let bh='';for(let x=40;x<1040;x+=40)bh+=`<path d="M${x} 90 l20 40 l20 -40 M${x} 1830 l20 -40 l20 40" fill="none" stroke="#d9a648" stroke-width="3"/>`;bord4.innerHTML=bh+'<rect x="30" y="60" width="1020" height="1800" fill="none" stroke="#d9a648" stroke-width="4"/>';
+(function(cx,cy,R){let s='';for(let i=0;i<32;i++){const a=i*Math.PI/16,r1=R*1.05,r2=R*(i%2?1.35:1.6);s+=`<path d="M${cx+Math.cos(a-.05)*r1} ${cy+Math.sin(a-.05)*r1} L${cx+Math.cos(a)*r2} ${cy+Math.sin(a)*r2} L${cx+Math.cos(a+.05)*r1} ${cy+Math.sin(a+.05)*r1}Z" fill="#f3c969"/>`}let st='';for(let i=0;i<16;i++){const a=i*Math.PI/8,r=i%2?R*.55:R;st+=`${i?'L':'M'}${cx+Math.cos(a)*r} ${cy+Math.sin(a)*r}`}surya.innerHTML=s+`<circle cx="${cx}" cy="${cy}" r="${R*1.02}" fill="#8e1f35" stroke="#f3c969" stroke-width="8"/><path d="${st}Z" fill="#f3c969"/><circle cx="${cx}" cy="${cy}" r="${R*.3}" fill="#8e1f35" stroke="#fff3c4" stroke-width="5"/>`;surya.style.filter='drop-shadow(0 0 40px #ffb020)'})(540,760,200);
+// s5 pins
+const R5=document.getElementById('route5'),L5=R5.getTotalLength();R5.style.strokeDasharray=L5;
+const PIN=[['Jakarta',0],['Bandung',.3],['Yogyakarta',.62],['Surabaya',1]];
+pins.innerHTML=PIN.map(([n,f],i)=>{const p=R5.getPointAtLength(L5*f);const up=i%2?1:-1;return `<g class="pin" data-f="${f}" transform="translate(${p.x},${p.y})"><circle r="16" fill="#ff6bd6" stroke="#fff" stroke-width="5"/><text y="${up<0?-40:70}" text-anchor="middle" font-size="40" font-weight="800" fill="#fff" font-family="Inter Display">${n}</text></g>`}).join('');
+// s6 bars
+const BV=[.18,.3,.45,.7,1],BL=['Jan','Feb','Mar','Apr','Mei'];bars.innerHTML=BV.map((v,i)=>`<g><rect class="bar" x="${180+i*160}" width="110" rx="18" fill="url(#bg6)"/><text x="${235+i*160}" y="1210" text-anchor="middle" font-size="38" fill="#9aa4c4" font-weight="700" font-family="Inter Display">${BL[i]}</text></g>`).join('')+'<defs><linearGradient id="bg6" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6d5dfc"/><stop offset="1" stop-color="#ff6bd6"/></linearGradient></defs>';
+const CMD='/plugin marketplace add indham2119/motion-format-saddam',PROMPT='Buatkan video fakta unik tentang gurita, 9:16';
+let lastCap=null;
+window.renderFrame=t=>{
+ bA.style.transform=`translate(${-200+Math.sin(t*.3)*200}px,${200+Math.cos(t*.25)*250}px)`;bB.style.transform=`translate(${500+Math.cos(t*.2)*200}px,${900+Math.sin(t*.35)*250}px)`;bC.style.transform=`translate(${100+Math.sin(t*.4)*250}px,${1300+Math.cos(t*.3)*200}px)`;
+ gc.putImageData(G[Math.floor(t*24)%6],0,0);
+ // scene opacity + entry/exit zoom
+ for(const s of P){const el=document.getElementById(s.id),lt=t-s.a,ex=s.b-t;let o=0;
+  if(t>=s.a-0.25&&t<s.b+0.25)o=Math.min(s.a===0?1:cl((lt+0.25)/0.5),s.id==='s8'?1:cl((ex+0.25)/0.5));
+  el.style.opacity=o;if(!o){continue}
+  const k=s.a===0?1:ease(cl((lt+0.25)/0.6)),kx=s.id==='s8'?1:cl((ex+0.25)/0.5);
+  el.style.transform=`scale(${(1.15-0.15*k)*(1+0.12*(1-kx))})`;el.style.filter=`blur(${(1-k)*14+(1-kx)*10}px)`;}
+ // flash at boundaries
+ let fl=0;for(const s of P.slice(1)){const d=t-s.a;if(d>-0.25&&d<0.25)fl=Math.max(fl,1-Math.abs(d)/0.25)}flash.style.opacity=fl*0.35;flash.style.transform=`translateX(${(fl?1:0)*0}px)`;
+ const L=i=>t-P[i].a;
+ // s1
+ {const l=L(0),n=Math.floor(cl((l-0.2)/1.6)*PROMPT.length);typed.textContent=PROMPT.slice(0,n);caret.style.opacity=(Math.floor(l*3)%2||n<PROMPT.length)?1:0;
+  const sp=cl((l-2.0)/0.2)-cl((l-2.3)/0.2);send.style.transform=`scale(${1-0.2*sp})`;
+  const r=ease(cl((l-2.4)/0.6));reply.style.opacity=r;reply.style.transform=`translateY(${(1-r)*60}px)`;miniBar.setAttribute('width',460*cl((l-2.6)/3));
+  miniOcto.setAttribute('transform',`translate(0,${Math.sin(l*4)*6})`);
+  phone.style.transform=`translateY(${(1-ease(cl(l/0.8)))*200}px) scale(${1-0.05*cl((l-4.8)/1)})`;
+  const h=ease(cl((l-1.0)/0.6));h1.style.opacity=h;h1.style.transform=`translateY(${(1-h)*60}px) scale(${0.9+0.1*back(cl((l-1)/0.6))})`;h1.querySelector('.grad').style.backgroundPosition=`${(l*30)%300}% 0`;}
+ // s2
+ {const l=L(1);const tk=ease(cl(l/0.6));t2.style.opacity=tk;t2.style.transform=`translateY(${(1-tk)*50}px)`;
+  const times=[1.7,3.2,4.6,5.9];document.querySelectorAll('#s2 .card').forEach((c,i)=>{const k=ease(cl((l-times[i]+0.9)/0.5)),on=cl((l-times[i])/0.3);c.style.opacity=0.25+0.75*k;c.style.transform=`translateX(${(1-k)*-120}px) scale(${1+0.04*on*(1-cl((l-times[i]-0.6)/0.4))})`;
+   c.style.borderColor=on?`rgba(167,139,250,${0.3+0.7*on})`:'rgba(255,255,255,.12)';c.style.boxShadow=on?`0 0 ${40*on}px rgba(167,139,250,.5)`:'none'});
+  const ln=document.getElementById('line2');ln.style.strokeDasharray=620;ln.style.strokeDashoffset=620*(1-cl((l-1.6)/4.5));ln.setAttribute('d','M150 560 V1220');ln.setAttribute('transform','translate(-60,0)');
+  wave.querySelectorAll('rect').forEach((r,i)=>{const a=cl((l-3.2)/0.3)*(10+40*Math.abs(Math.sin(l*9+i*0.7)*Math.sin(l*3+i*0.3)));r.setAttribute('y',50-a);r.setAttribute('height',a*2+4)});
+  prog.style.width=(cl((l-5.9)/1.6)*100)+'%';}
+ // s3
+ {const l=L(2);octo3.style.transform=`translateY(${(1-ease(cl(l/0.6)))*300 + Math.sin(l*3)*12}px) rotate(${Math.sin(l*2)*3}deg)`;
+  document.querySelectorAll('#tents path').forEach((p,i)=>{p.style.transformOrigin='540px 600px';p.style.transform=`rotate(${Math.sin(l*5+i)*5}deg)`});
+  document.querySelectorAll('.hrt').forEach((h,i)=>{const k=back(cl((l-0.5-i*0.25)/0.5)),b=Math.pow(Math.max(0,Math.sin((l*2.6+i*.4)*Math.PI)),8);h.style.transform=`scale(${1.4*k*(1+0.15*b)})`});
+  const k=ease(cl((l-0.9)/0.5));t3.style.opacity=k;t3.style.transform=`translateY(${(1-k)*60}px)`;}
+ // s4
+ {const l=L(3);surya.style.transform=`rotate(${l*10}deg) scale(${back(cl(l/0.8))})`;tex4.style.transform=`scale(${1.02+0.03*l/5})`;
+  const k=ease(cl((l-0.6)/0.7));t4.style.opacity=k;t4.style.transform=`translateY(${(1-k)*60}px)`;t4.style.backgroundPosition=`${100-cl((l-1)/2)*100}% 0`;
+  const k2=ease(cl((l-1.3)/0.6));t4b.style.opacity=k2;t4b.style.letterSpacing=(30-18*k2)+'px';}
+ // s5
+ {const l=L(4),f=eio(cl((l-0.3)/3.2));R5.style.strokeDashoffset=L5*(1-f);const p=R5.getPointAtLength(L5*f);dot5.setAttribute('cx',p.x);dot5.setAttribute('cy',p.y);
+  document.querySelectorAll('.pin').forEach(g=>{const k=back(cl((f-(+g.dataset.f)+0.04)/0.12));g.style.opacity=cl(k);g.querySelector('circle').setAttribute('r',16*k)});
+  const k=ease(cl((l-0.4)/0.6));t5.style.opacity=k;t5.style.transform=`translateY(${(1-k)*60}px)`;document.querySelector('#s5 svg').style.transform=`scale(${0.94+0.05*l/4.4})`;}
+ // s6
+ {const l=L(5),pts=[];document.querySelectorAll('.bar').forEach((b,i)=>{const k=ease(cl((l-0.3-i*0.18)/0.7)),h=BV[i]*480*k;b.setAttribute('y',1150-h);b.setAttribute('height',h);pts.push([235+i*160,1150-BV[i]*480*k-40])});
+  trend.setAttribute('d','M'+pts.map(p=>p.join(' ')).join(' L'));trend.style.opacity=cl((l-1.5)/0.5);
+  num6.textContent=Math.round(1200000*ease(cl((l-0.3)/2.2))).toLocaleString('id-ID');}
+ // s7
+ {const l=L(6),m=eio(cl((l-2.6)/1.0)),w=500+(920-500)*m,h=890+(518-890)*m;frame7.style.width=w+'px';frame7.style.height=h+'px';ratio7.textContent=m<.5?'9:16':'16:9';ratio7.style.transform=`scale(${1-0.3*Math.sin(m*Math.PI)})`;
+  t7.textContent=m<.5?'TikTok · Reels · Shorts':'YouTube';const k=ease(cl((l-0.3)/0.5));t7.style.opacity=k*(1-Math.sin(m*Math.PI));frame7.style.opacity=ease(cl(l/0.5));}
+ // s8
+ {const l=L(7),k=ease(cl(l/0.6));t8a.style.opacity=k;t8a.style.transform=`translateY(${(1-k)*60}px)`;t8a.querySelector('.grad').style.backgroundPosition=`${(l*30)%300}% 0`;
+  const c=back(cl((l-1.6)/0.6));card8.style.opacity=cl((l-1.6)/0.4);card8.style.transform=`scale(${0.8+0.2*c})`;card8.querySelector('.grad').style.backgroundPosition=`${(l*25)%300}% 0`;
+  cmd.textContent=CMD.slice(0,Math.floor(cl((l-2.6)/2.2)*CMD.length));caret8.style.opacity=Math.floor(l*3)%2;
+  const b=back(cl((l-5.2)/0.5));badge8.style.opacity=cl((l-5.2)/0.3);badge8.style.transform=`translateX(-50%) scale(${b*(1+0.04*Math.sin(l*5))})`;
+  card8.style.boxShadow=`0 0 ${60+30*Math.sin(l*3)}px rgba(167,139,250,${0.35*cl((l-2)/1)})`;}
+ // captions (kinetic)
+ const si=P.findIndex(s=>t>=s.a&&t<s.b),s=P[si<0?P.length-1:si],idx=si<0?P.length-1:si;
+ if(lastCap!==idx){lastCap=idx;let k=false;cap.innerHTML=VO[idx].split(' ').map(w=>{if(w.startsWith('|'))k=true;const c=k?' k':'';if(w.endsWith('|'))k=false;return `<span class="w${c}">${w.replace(/\|/g,'')}</span>`}).join(' ')}
+ const ws=cap.querySelectorAll('.w'),lt=t-s.a-0.12;ws.forEach((w,i)=>{const at=i/ws.length*s.voDur,k=cl((lt-at)/0.18);w.style.opacity=k;w.style.transform=`translateY(${(1-ease(k))*24}px) scale(${0.8+0.2*back(k)})`});
+ cap.style.opacity=idx===7&&t-s.a>1.4?0:1;
+};
+</script></body></html>

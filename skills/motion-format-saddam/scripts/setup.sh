@@ -26,9 +26,17 @@ fi
 # Paket Python
 PIP="python3 -m pip install --user -q"
 python3 -m pip --version >/dev/null 2>&1 || python3 -m ensurepip --user >/dev/null 2>&1 || true
-for pkg in edge-tts playwright; do
+for pkg in edge-tts playwright numpy; do
   if python3 -c "import ${pkg//-/_}" 2>/dev/null; then ok "$pkg"; else miss "$pkg"; $PIP "$pkg" 2>/dev/null || $PIP --break-system-packages "$pkg"; fi
 done
+
+# Node.js (untuk peta asli, opsional)
+if command -v node >/dev/null; then ok "node $(node -v)"; else echo "  • node belum ada (hanya perlu untuk peta). macOS: brew install node · Linux: sudo apt-get install -y nodejs npm"; fi
+
+# Font CJK untuk subtitle Mandarin/Jepang/Korea (Linux saja; macOS sudah punya)
+if [ "$OS" != Darwin ]; then
+  if fc-list 2>/dev/null | grep -qi "Noto Sans CJK"; then ok "font CJK"; else miss "font CJK"; sudo apt-get install -y fonts-noto-cjk || true; fi
+fi
 
 # Chromium untuk Playwright
 if python3 - <<'PY' 2>/dev/null
