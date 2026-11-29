@@ -324,5 +324,27 @@
     ctx.restore();
   };
 
+  // ---------- Slide "Sumber" di akhir video (WAJIB untuk setiap video) ----------
+  /** Panggil SETELAH MK.setup: MK.sources(SUMBER, {title:'Sumber', dur:5, bg, ink, accent, font})
+   *  SUMBER = isi sumber.json yang lolos check_sources.py: [{title, by, pub?, year?, url?}, ...] (maks 6).
+   *  Menambah durasi video; render.py otomatis memperpanjang audio (hening + musik habis). */
+  MK.sources = (list, o = {}) => {
+    if (!list || !list.length) return; const dur = o.dur || Math.min(7, 3.5 + list.length * .5), start = window.DURATION, W = MK.W, H = MK.H, v = H > W;
+    window.DURATION = start + dur; const host = new URL(location.href);
+    const dom = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+    const esc = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const d = document.createElement('div'); d.id = 'mk-sources';
+    d.style.cssText = `position:absolute;inset:0;z-index:58;opacity:0;background:${o.bg || '#0e0e10'};color:${o.ink || '#f2f2f2'};font-family:${o.font || "'Inter Display',sans-serif"};padding:${v ? '260px 80px' : '90px 160px'};display:flex;flex-direction:column;gap:${v ? 34 : 22}px`;
+    d.innerHTML = `<div class="mks-t" style="font-weight:900;font-size:${v ? 92 : 76}px;letter-spacing:-1px">${esc(o.title || 'Sumber')}</div><div style="height:6px;width:160px;background:${o.accent || '#e4002b'};border-radius:3px" class="mks-bar"></div>` +
+      list.slice(0, 6).map((s, i) => `<div class="mks-i" style="display:flex;gap:24px;align-items:flex-start"><div style="flex:none;font-weight:900;font-size:${v ? 40 : 32}px;color:${o.accent || '#e4002b'};min-width:${v ? 50 : 40}px">${i + 1}</div><div><div style="font-weight:800;font-size:${v ? 40 : 32}px;line-height:1.2">${esc(s.title)}</div><div style="font-size:${v ? 30 : 24}px;opacity:.72;margin-top:6px;line-height:1.3">${esc([s.by, s.pub, s.year].filter(Boolean).join(' · '))}${s.url || s.doi ? `<br>${esc(s.doi ? 'doi.org/' + s.doi : dom(s.url))}` : ''}</div></div></div>`).join('') +
+      `<div class="mks-n" style="margin-top:auto;font-size:${v ? 28 : 22}px;opacity:.55">${esc(o.note || 'Sumber: jurnal, lembaga resmi, universitas, arsip & buku. Daftar lengkap di deskripsi.')}</div>`;
+    (document.getElementById('world') || document.body).appendChild(d);
+    const items = d.querySelectorAll('.mks-i'), prev = MK.render;
+    MK.render = t => { prev(Math.min(t, start - 1e-3)); const lt = t - start; d.style.opacity = MK.cl((lt + .3) / .5);
+      if (lt > -.3) { MK.pop(d.querySelector('.mks-t'), lt - .1, { dy: 30 }); d.querySelector('.mks-bar').style.transform = `scaleX(${MK.ease(MK.cl((lt - .3) / .5))})`; d.querySelector('.mks-bar').style.transformOrigin = 'left';
+        items.forEach((e, i) => MK.pop(e, lt - .45 - i * .18, { dy: 30, from: .95 })); MK.pop(d.querySelector('.mks-n'), lt - .6 - items.length * .18, { dy: 10 }); if (MK.subBox) MK.subBox.style.opacity = 0; } };
+    window.renderFrame = MK.render;
+  };
+
   window.MK = MK;
 })();

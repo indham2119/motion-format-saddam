@@ -140,6 +140,7 @@ function build(){
  if(st.mode==='fakta')L.push('- Mode fakta: riset web dulu, cek setiap angka/tahun/nama, sertakan sumber.md, jangan overclaim');
  if(st.mode==='debat')L.push('- Mode debat: hook berupa pertanyaan, tampilkan dua sisi dengan bukti, jangan memihak, tutup dengan ajakan komentar; sertakan sumber.md');
  L.push('- Alur antar-scene harus nyambung seperti satu cerita');
+ L.push('- Akhiri dengan slide Sumber: hanya jurnal, lembaga resmi, universitas, arsip/museum, atau buku (tanpa Wikipedia & portal berita)');
  if(st.notes.trim())L.push(`- Catatan: ${st.notes.trim()}`);
  L.push('');L.push(st.flow==='draft'?'Kirim naskahnya dulu (VO, subtitle, dan rencana visual per scene) untuk saya cek sebelum render.':'Langsung render sampai jadi MP4, lalu kirim hasil + naskahnya.');
  $('prompt').textContent=L.join('\n');

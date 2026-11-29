@@ -13,12 +13,13 @@ storyboard.json:
 - Tipe: hook, title, card, number, list, quote, compare, timeline, map, cta (detail di references/presets.md)
 - Scene "map": isi "map":"map.json" (hasil map.mjs) + "pins":[["nama_titik","Label"],...]
 - subs.json (opsional) dan vo_env.json (lip sync, preset kartun) otomatis dipakai kalau ada.
+Wajib: "sources" di storyboard.json atau sumber.json (dicek otomatis: tanpa Wikipedia/portal berita) -> slide "Sumber" di akhir video.
 Output: scene.html + salinan motion-kit.js, presets.js (+ mk3d.js untuk preset 3d) di folder kerja.
 """
 import argparse, json, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRESETS = ['arsip', 'songket', 'peta', 'neon', 'fakta-ceria', 'sinematik', 'komik', 'cat-air', 'kartun', '3d']
-ap = argparse.ArgumentParser(); ap.add_argument('storyboard'); ap.add_argument('--preset'); ap.add_argument('--format'); ap.add_argument('--plan', default='plan.json'); ap.add_argument('--out', default='scene.html')
+ap = argparse.ArgumentParser(); ap.add_argument('storyboard'); ap.add_argument('--preset'); ap.add_argument('--format'); ap.add_argument('--plan', default='plan.json'); ap.add_argument('--out', default='scene.html'); ap.add_argument('--sources', default='sumber.json', help='daftar sumber (wajib)'); ap.add_argument('--no-sources', action='store_true', help='hanya kalau user secara eksplisit tidak mau slide sumber')
 a = ap.parse_args()
 sb = json.load(open(a.storyboard, encoding='utf-8'))
 if a.preset: sb['preset'] = a.preset
@@ -36,6 +37,15 @@ for sc in sb['scenes']:
     if sc.get('type') == 'map':
         sc['_map'] = json.load(open(sc.get('map', 'map.json'), encoding='utf-8'))
 order = {i: k for k, i in enumerate(ids)}; sb['scenes'].sort(key=lambda s: order[s['id']])
+sys.path.insert(0, HERE); from check_sources import check
+srcs = sb.get('sources')
+if srcs is None and os.path.exists(a.sources): srcs = json.load(open(a.sources, encoding='utf-8'))
+if not a.no_sources:
+    if not srcs: sys.exit('✗ Wajib ada sumber: isi "sources" di storyboard.json atau buat sumber.json (lihat references/fact-mode.md). Pakai --no-sources hanya kalau user memintanya.')
+    bad, warn = check(srcs)
+    for w in warn: print('! ' + w)
+    if bad: sys.exit('\n'.join('✗ ' + b for b in bad) + '\nGanti dengan jurnal, lembaga resmi, universitas, arsip/museum, atau buku.')
+else: srcs = None
 subs = json.load(open('subs.json', encoding='utf-8')) if os.path.exists('subs.json') else None
 env = json.load(open('vo_env.json')) if os.path.exists('vo_env.json') else None
 need3d = sb['preset'] == '3d'
@@ -54,6 +64,7 @@ window.VO_ENV={json.dumps(env)};
 const T=MKP.build(SB,{W},{H});
 MK.setup({{plan:PLAN,subs:SUBS,w:{W},h:{H},progress:SB.progress===false?null:T.a1,dust:!!T.dust,dustColor:T.dust||'#fff',vignette:.35}});
 MKP.after(SB,{W},{H});
+const SRC={json.dumps(srcs, ensure_ascii=False)}; if(SRC) MK.sources(SRC,{{title:SB.sourcesTitle||'Sumber',bg:T.card&&T.card.startsWith('#')&&T.card!=='#ffffff'?T.card:T.bg,ink:T.ink,accent:T.a1,font:T.fontB}});
 </script></body></html>'''
 open(a.out, 'w', encoding='utf-8').write(html)
 print(f"OK {a.out}: preset={sb['preset']} ({W}x{H}), {len(sb['scenes'])} scene. Render: python3 render.py {a.out} out.mp4 --w {W} --h {H}" + (' --audio mix.mp3' if os.path.exists('mix.mp3') else ''))

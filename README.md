@@ -37,6 +37,7 @@ Teknik yang biasanya butuh Krita, OpenToonz, Synfig, Clip Studio Paint, TVPaint,
 
   Detail di [`animation-toolkit.md`](skills/motion-format-saddam/references/animation-toolkit.md).
 - **motion-kit.js**: library animasi (easing, transisi, tekstur kertas/kayu/songket, stempel + layar bergetar, angka berjalan, garis yang tergambar).
+- **Slide "Sumber" wajib di setiap video**: hanya jurnal, lembaga resmi, universitas, arsip/museum, atau buku. Wikipedia, portal berita, blog, dan media sosial ditolak otomatis oleh `check_sources.py`.
 - **Mode fakta & debat anti-overclaim**: riset web wajib, daftar sumber ikut dikirim, hook berbentuk pertanyaan, dua sisi ditampilkan adil.
 - **Naskah dicek dulu**: Claude mengirim naskah (VO + subtitle + rencana visual) sebelum render.
 - **Prompt Builder**: alat bantu prompt di [`docs/index.html`](docs/index.html). Pilih format, gaya, suara, dan subtitle, lalu salin prompt-nya.

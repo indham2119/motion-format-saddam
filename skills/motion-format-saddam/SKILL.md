@@ -14,6 +14,7 @@ Alurnya: ide → naskah → VO → art direction → animasi HTML → render per
 - `scripts/map.mjs`: peta asli dari data Natural Earth
 - `scripts/mk3d.js`: modul 3D (three.js): model, lampu, bayangan, toon shading, kamera
 - `scripts/render.py`: HTML → MP4
+- `scripts/check_sources.py`: validasi sumber (menolak Wikipedia, portal berita, blog, sosmed)
 - `scripts/presets.js` + `scripts/build_scene.py`: **10 preset siap pilih**, `storyboard.json` → `scene.html` otomatis
 - `references/`: `presets.md` (daftar preset & format storyboard), `styles.md` (contoh art direction), `motion-principles.md` (easing, timing, area aman), `fact-mode.md` (riset & anti-overclaim), `subtitles.md`, `integrations.md`, `animation-toolkit.md` (frame-by-frame, morph, rig tulang/IK, 3D, efek ala AE, komik, lip sync, multiplane, kuas cat)
 - `examples/`: contoh scene lengkap
@@ -34,6 +35,7 @@ Yang sudah dijawab user tidak perlu ditanyakan lagi. Kalau tidak dijawab, pakai 
 - **Preset gaya** (tawarkan sebagai pilihan; lihat `references/presets.md`): `arsip` Arsip/Konspirasi · `songket` Songket Emas · `peta` Peta Google-style · `neon` Neon Showcase · `fakta-ceria` Fakta Ceria · `sinematik` Malam Sinematik · `komik` Komik & Manga · `cat-air` Lukisan Cat Air · `kartun` Kartun Maskot (lip sync) · `3d` 3D Toon · **Custom** (art direction khusus, langkah 2b). AskUserQuestion maksimal 4 opsi: tampilkan 3 preset yang paling cocok dengan topik + "Custom". User tetap bisa mengetik nama preset lain. Kalau user sudah menyebut preset, langsung pakai.
 
 ## 2. Riset & naskah
+- **Setiap video wajib punya sumber terpercaya dan ditutup slide "Sumber".** Tidak boleh Wikipedia, portal berita, blog, atau media sosial. Yang dipakai: jurnal/DOI, lembaga resmi (.go.id, BRIN, ANRI, NASA…), universitas, museum/arsip, buku. Aturan lengkap ada di `references/fact-mode.md`. Tulis `sumber.json` lalu cek dengan `scripts/check_sources.py`.
 - Topik fakta/sejarah/sains: **ikuti `references/fact-mode.md`** (riset web wajib, `sumber.md`, checklist anti-overclaim). Untuk topik yang diperdebatkan, pakai format debat.
 - Hook harus spesifik dan mengejutkan (angka, kontradiksi, pertanyaan), bukan "Tahukah kamu…?". Panjang ≤2 dtk.
 - 5–12 scene, tiap scene 1–2 kalimat VO, masing-masing dengan satu detail konkret (nama, angka, tempat, tahun). Antar-scene harus nyambung sebagai satu cerita (pakai kata penghubung, jangan loncat topik). Tutup dengan CTA.
@@ -67,7 +69,7 @@ Tulis `storyboard.json` (tipe scene: hook, title, card, number, list, quote, com
 ```bash
 python3 <SKILL>/scripts/build_scene.py storyboard.json --preset <nama> [--format 16:9]
 ```
-Hasilnya `scene.html` siap render. Format lengkap ada di `references/presets.md`. Kalau ada scene yang butuh adegan khusus, edit `scene.html` hasil build dengan motion-kit (langkah 5B).
+Hasilnya `scene.html` siap render, dan slide "Sumber" dari `sumber.json` otomatis ditambahkan di akhir (build gagal kalau sumbernya kosong atau dilarang). Format lengkap ada di `references/presets.md`. Kalau ada scene yang butuh adegan khusus, edit `scene.html` hasil build dengan motion-kit (langkah 5B).
 
 ## 5B. Bangun custom dengan motion-kit
 Satu `<div class="s" id="s01">` per scene (absolute, inset 0), dibungkus `<div id="world">` supaya efek shake jalan.
@@ -83,6 +85,7 @@ MK.scene('s01', (lt) => {               // lt = detik sejak scene mulai
 </script>
 ```
 Aturan:
+- **Wajib** tutup dengan slide sumber: setelah `MK.setup(...)` panggil `MK.sources(SUMBER, {bg, ink, accent})`, isi dari `sumber.json` yang sudah lolos `check_sources.py`.
 - Semua gerak dihitung dari `lt` (tanpa CSS animation, setTimeout, atau random tanpa seed).
 - **Variasi tipe scene.** Maksimal 2 scene berturut-turut dengan tipe yang sama: (1) kinetic type sinkron VO, (2) counter angka, (3) ilustrasi SVG yang tergambar, (4) split screen / perbandingan, (5) chart/infografis/timeline, (6) peta + pin + rute, (7) grid ikon atau daftar staggered, (8) zoom-through ke elemen untuk pindah scene, (9) kartu bukti / stempel / dokumen.
 - **Transisi bervariasi** sesuai konsep (wipe miring, mask lingkaran, push, morph, zoom-through, layar terbelah, glitch singkat), bukan crossfade terus. Crossfade + zoom bawaan kit hanya default dasar. Easing berkarakter (`MK.back`, `MK.eio`, `MK.elastic`), stagger 40–80 ms.
@@ -107,7 +110,7 @@ ffmpeg -i out.mp4 -vf "fps=1/3,scale=200:-1,tile=8x3" sheet.png             # li
   - Apakah font/palet sama dengan video sebelumnya atau default (system-ui, navy + kuning)?
 
 ## 7. Kirim
-MP4 + `naskah.txt` + `sumber.md` (mode fakta) + saran judul/hashtag. Sebutkan dengan jujur apa yang disederhanakan (misalnya bentuk danau di peta itu ilustrasi). Revisi ("lebih cepat", "ganti warna", "scene 3 diganti") cukup mengedit scene.html, lalu render ulang. Langkah lanjutan opsional (thumbnail, versi 16:9, jadwal posting) ada di `references/integrations.md`.
+MP4 (dengan slide Sumber di akhir) + `naskah.txt` + `sumber.json`/`sumber.md` + daftar sumber untuk deskripsi + saran judul/hashtag. Sebutkan dengan jujur apa yang disederhanakan (misalnya bentuk danau di peta itu ilustrasi). Revisi ("lebih cepat", "ganti warna", "scene 3 diganti") cukup mengedit scene.html, lalu render ulang. Langkah lanjutan opsional (thumbnail, versi 16:9, jadwal posting) ada di `references/integrations.md`.
 
 ---
 ### Cadangan: render.py (kalau repo tidak bisa di-clone)

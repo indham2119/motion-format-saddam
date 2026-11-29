@@ -46,6 +46,7 @@ Preset `3d`: jalankan `npm i three@0.158.0` dulu di folder kerja. Scene `map`: b
 - Batas: `list` dan `timeline` maksimal 5 item.
 - Preset `kartun`: maskot muncul di scene `hook`, `quote`, dan `cta`, dengan mulut bergerak mengikuti `vo_env.json`.
 - `subs.json` (subtitle multi-bahasa) otomatis dipakai kalau ada di folder kerja.
+- **Sumber wajib**: `sumber.json` di folder kerja (atau field `"sources"` di storyboard) jadi slide "Sumber" otomatis di akhir video. Build ditolak kalau sumbernya kosong atau berasal dari Wikipedia/portal berita. Judul slide bisa diganti dengan `"sourcesTitle":"Sources"`.
 
 ## Kapan tidak pakai preset
 Kalau user minta gaya khusus ("kayak koran 1945", "ala Kurzgesagt"), atau videonya butuh adegan unik (karakter berjalan, kapal berlayar di peta, lukisan bertahap), tulis `scene.html` sendiri dengan motion-kit (SKILL.md langkah 5). Bisa juga digabung: bangun dulu dari preset, lalu tambahkan/ubah scene tertentu di `scene.html` hasil build.
