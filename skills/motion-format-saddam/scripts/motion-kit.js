@@ -110,5 +110,121 @@
       MK.subBox.style.opacity = lt < 0 ? 0 : k; MK.subBox.style.transform = `translateY(${(1 - k) * 12}px)`;
     }
   };
+  // =====================================================================
+  // MODUL ANIMASI LANJUTAN (v2.1)
+  // =====================================================================
+
+  // ---------- Keyframe tween (ala Synfig / After Effects) ----------
+  /** keys: [[t, nilai, easing?], ...] nilai = angka atau array angka. easing berlaku menuju key berikutnya. */
+  MK.tween = (keys, t) => {
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 0; i < keys.length - 1; i++) {
+      const [t0, v0, e] = keys[i], [t1, v1] = keys[i + 1];
+      if (t < t1) { const k = (e || MK.eio)((t - t0) / (t1 - t0)); return Array.isArray(v0) ? v0.map((x, j) => MK.lerp(x, v1[j], k)) : MK.lerp(v0, v1, k); }
+    }
+    return keys[keys.length - 1][1];
+  };
+  /** Hold / step keys (pose-to-pose tanpa in-between, ala animasi tradisional). */
+  MK.hold = (keys, t) => { let v = keys[0][1]; for (const [tk, vk] of keys) if (t >= tk) v = vk; return v; };
+
+  // ---------- Shape morph (ala Synfig vector tweening) ----------
+  /** Interpolasi dua path SVG dengan struktur perintah sama (jumlah angka sama). */
+  MK.morph = (a, b, k) => { const nb = b.match(/-?\d*\.?\d+(e-?\d+)?/g).map(Number); let i = 0;
+    return a.replace(/-?\d*\.?\d+(e-?\d+)?/g, m => (MK.lerp(+m, nb[i++], MK.cl(k))).toFixed(2)); };
+  /** Buat path poligon/blob dari titik [[x,y],...] (halus bila smooth=true) — enak untuk morph bentuk bebas. */
+  MK.blob = (pts, smooth = true) => { if (!smooth) return 'M' + pts.map(p => p.join(' ')).join(' L') + 'Z';
+    const n = pts.length, mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; let d = 'M' + mid(pts[n - 1], pts[0]).join(' ');
+    for (let i = 0; i < n; i++) { const m = mid(pts[i], pts[(i + 1) % n]); d += ` Q${pts[i][0]} ${pts[i][1]} ${m[0]} ${m[1]}`; } return d + 'Z'; };
+  /** Titik lingkaran beraturan (untuk morph lingkaran <-> bentuk lain dengan jumlah titik sama). */
+  MK.ring = (cx, cy, r, n = 12, wob = 0, t = 0) => [...Array(n)].map((_, i) => { const a = i / n * Math.PI * 2, rr = r * (1 + wob * Math.sin(a * 3 + t * 2)); return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]; });
+
+  // ---------- Bone / rig cut-out (ala Toon Boom, Adobe Animate, Synfig bones) ----------
+  /** Rig = bagian tubuh dalam <g> bersarang (anak di dalam induk). Definisikan pivot tiap tulang:
+   *  const R = MK.rig({ body:['g-body',540,900], armL:['g-armL',470,760], forearmL:['g-foreL',430,860], ... })
+   *  MK.pose(R, {body:0, armL:-30, forearmL:20})   // derajat, relatif ke induk
+   *  Pose bisa di-tween: MK.pose(R, MK.poseTween([[0,P1],[1,P2]], lt)) */
+  MK.rig = def => { const r = {}; for (const [k, [id, px, py]] of Object.entries(def)) r[k] = { el: $(id), px, py, x: 0, y: 0 }; return r; };
+  MK.pose = (rig, pose, off = {}) => { for (const [k, b] of Object.entries(rig)) { if (!b.el) continue; const a = pose[k] || 0, o = off[k] || [0, 0];
+    b.el.setAttribute('transform', `translate(${o[0]} ${o[1]}) rotate(${a} ${b.px} ${b.py})`); } };
+  MK.poseTween = (keys, t) => { const names = Object.keys(keys[0][1]), out = {}; for (const n of names) out[n] = MK.tween(keys.map(([tk, p, e]) => [tk, p[n] || 0, e]), t); return out; };
+  /** IK 2-tulang: panjang l1,l2, sendi akar (x0,y0), target (tx,ty) -> sudut [akar, siku] dalam derajat (sudut absolut tulang 1, relatif tulang 2). */
+  MK.ik2 = (x0, y0, l1, l2, tx, ty, flip = 1) => { let dx = tx - x0, dy = ty - y0, d = Math.min(Math.hypot(dx, dy), l1 + l2 - .001);
+    const a2 = Math.acos(MK.cl((d * d - l1 * l1 - l2 * l2) / (2 * l1 * l2), -1, 1)) * flip;
+    const a1 = Math.atan2(dy, dx) - Math.atan2(l2 * Math.sin(a2), l1 + l2 * Math.cos(a2)); return [a1 * 180 / Math.PI, a2 * 180 / Math.PI]; };
+  /** Siklus jalan / lari / lambai siap pakai (derajat). speed = langkah per detik. */
+  MK.cycle = {
+    walk: (t, speed = 1.6, amp = 1) => { const p = t * speed * Math.PI * 2, s = Math.sin(p), c = Math.cos(p);
+      return { thighL: 25 * s * amp, shinL: Math.max(0, -30 * c) * amp, thighR: -25 * s * amp, shinR: Math.max(0, 30 * c) * amp,
+        armL: -20 * s * amp, armR: 20 * s * amp, forearmL: -10 * amp, forearmR: -10 * amp, body: 2 * Math.sin(p * 2) * amp, bob: -Math.abs(s) * 10 * amp }; },
+    wave: (t, speed = 2.2) => ({ armR: -150 + 8 * Math.sin(t * speed * 6.28), forearmR: -25 + 30 * Math.sin(t * speed * 6.28) }),
+    breathe: (t) => ({ body: 1.2 * Math.sin(t * 2.2), head: 2 * Math.sin(t * 1.3 + 1) }),
+  };
+
+  // ---------- Frame-by-frame look (ala Krita / OpenToonz) ----------
+  /** Waktu terkuantisasi: animasi "on twos" (12 fps) / "on threes" (8 fps). */
+  MK.onTwos = (t, fps = 12) => Math.floor(t * fps) / fps;
+  /** Garis "boiling" khas gambar tangan: displacement noise yang berganti tiap gambar. */
+  let boilReady = false;
+  MK.boil = (node, t, o = {}) => {
+    if (!node) return; if (!boilReady) { boilReady = true; const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('width', 0); s.setAttribute('height', 0); s.style.position = 'absolute';
+      s.innerHTML = [0, 1, 2].map(i => `<filter id="mk-boil-${i}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="${o.freq || .03}" numOctaves="2" seed="${i * 7 + 3}"/><feDisplacementMap in="SourceGraphic" scale="${o.amount || 4}"/></filter>`).join(''); document.body.appendChild(s); }
+    node.style.filter = `url(#mk-boil-${Math.floor(t * (o.fps || 12)) % 3})`;
+  };
+  /** Urutan gambar frame-by-frame: anak-anak `node` (tiap anak = 1 gambar) ditampilkan bergantian. */
+  MK.frames = (node, t, fps = 12, loop = true) => { const kids = node.children, n = kids.length; let i = Math.floor(t * fps); i = loop ? ((i % n) + n) % n : Math.min(n - 1, Math.max(0, i));
+    for (let j = 0; j < n; j++) kids[j].style.display = j === i ? '' : 'none'; };
+  /** Tekstur kertas animasi + garis pensil: data-tex="paper" + MK.boil pada <g> garis. */
+
+  // ---------- Ekspresi & efek ala After Effects ----------
+  /** wiggle(freq, amp): noise halus deterministik (mirip ekspresi wiggle AE). */
+  MK.wiggle = (t, freq = 2, amp = 10, seed = 1) => { const f = (x) => { const i = Math.floor(x), fr = x - i, h = n => { const s = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453; return s - Math.floor(s); };
+    const u = fr * fr * (3 - 2 * fr); return MK.lerp(h(i), h(i + 1), u) * 2 - 1; }; return (f(t * freq) * .65 + f(t * freq * 2.1 + 9) * .35) * amp; };
+  MK.fx = {
+    glow: (node, color = '#ffd36b', px = 18, k = 1) => { node.style.filter = `drop-shadow(0 0 ${px * k}px ${color}) drop-shadow(0 0 ${px * k * .4}px ${color})`; },
+    chroma: (node, px = 4) => { node.style.textShadow = `${px}px 0 rgba(255,0,60,.75), ${-px}px 0 rgba(0,220,255,.75)`; },
+    /** Reveal dengan mask: type circle | wipe | iris | blinds. k 0..1 */
+    mask: (node, k, type = 'circle', o = {}) => { k = MK.cl(k);
+      if (type === 'circle') node.style.clipPath = `circle(${k * 150}% at ${o.x || '50%'} ${o.y || '50%'})`;
+      else if (type === 'wipe') node.style.clipPath = `polygon(0 0, ${k * 130}% 0, ${k * 130 - 30}% 100%, 0 100%)`;
+      else if (type === 'iris') node.style.clipPath = `inset(${(1 - k) * 50}% ${(1 - k) * 50}% round 40px)`;
+      else if (type === 'blinds') { const n = o.n || 8, h = 100 / n; let p = []; for (let i = 0; i < n; i++) { const y = i * h, hh = h * k; p.push(`0 ${y}%,100% ${y}%,100% ${y + hh}%,0 ${y + hh}%,0 ${y}%`); } node.style.clipPath = `polygon(evenodd, ${p.join(',')})`; } },
+    /** Layer 3D (pseudo-3D CSS, ala AE 3D layer). Pasang parent: style="perspective:1400px" */
+    layer3d: (node, rx = 0, ry = 0, z = 0, x = 0, y = 0) => { node.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`; },
+    /** Kamera goyang handheld */
+    handheld: (node, t, amp = 6) => { node.style.transform = `translate(${MK.wiggle(t, 1.3, amp, 3)}px,${MK.wiggle(t, 1.1, amp, 7)}px) rotate(${MK.wiggle(t, .8, amp * .08, 11)}deg)`; },
+    /** Glitch singkat (RGB split + geser irisan) */
+    glitch: (node, t, k = 1) => { const on = MK.wiggle(t, 14, 1, 5) > .55 ? k : 0; node.style.transform = `translateX(${on * MK.wiggle(t, 40, 18, 2)}px) skewX(${on * 6}deg)`; node.style.filter = on ? `drop-shadow(${6 * on}px 0 #ff003c) drop-shadow(${-6 * on}px 0 #00dcff)` : ''; },
+  };
+  /** Light leak / flare berjalan (overlay). Panggil sekali di setup: MK.lightLeak() lalu otomatis bergerak. */
+  MK.lightLeak = (color1 = 'rgba(255,170,60,.35)', color2 = 'rgba(255,60,120,.25)') => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:49;mix-blend-mode:screen'; document.body.appendChild(d); MK._leak = { d, color1, color2 }; };
+
+  // ---------- Player preview di browser (ala Wick Editor) ----------
+  // Buka scene.html#player di browser: play/pause, scrub timeline, penanda scene, audio mix.mp3 (kalau ada).
+  MK.player = () => {
+    const W = MK.W, H = MK.H, sc = Math.min((innerWidth - 20) / W, (innerHeight - 110) / H, 1);
+    document.documentElement.style.cssText += ';overflow:auto;background:#111;width:auto;height:auto';
+    document.body.style.cssText += `;transform:scale(${sc});transform-origin:0 0;margin:10px`;
+    const bar = document.createElement('div'); bar.style.cssText = `position:fixed;left:0;right:0;bottom:0;height:90px;background:#1b1b1b;color:#eee;font:14px system-ui;display:flex;align-items:center;gap:12px;padding:0 16px;z-index:9999;transform:none`;
+    bar.innerHTML = `<button id="mkp-play" style="font:700 16px system-ui;min-width:90px;height:44px;border:0;border-radius:6px;background:#e4002b;color:#fff;cursor:pointer">▶ Play</button>
+      <div style="flex:1;position:relative"><input id="mkp-t" type="range" min="0" max="${window.DURATION}" step="0.0333" value="0" style="width:100%"><div id="mkp-marks" style="position:relative;height:18px"></div></div><span id="mkp-time" style="min-width:110px;text-align:right;font-variant-numeric:tabular-nums">0.00 / ${window.DURATION.toFixed(2)}s</span>`;
+    document.documentElement.appendChild(bar);
+    const marks = bar.querySelector('#mkp-marks'); MK.plan.forEach(s => { const m = document.createElement('span'); m.textContent = s.id; m.style.cssText = `position:absolute;left:${s.a / window.DURATION * 100}%;font-size:11px;color:#999;border-left:1px solid #666;padding-left:3px`; marks.appendChild(m); });
+    const audio = new Audio('mix.mp3'); let playing = false, t0 = 0, start = 0; const slider = bar.querySelector('#mkp-t'), lab = bar.querySelector('#mkp-time'), btn = bar.querySelector('#mkp-play');
+    const show = t => { MK.render(t); slider.value = t; lab.textContent = `${t.toFixed(2)} / ${window.DURATION.toFixed(2)}s`; };
+    const loop = () => { if (!playing) return; const t = t0 + (performance.now() - start) / 1000; if (t >= window.DURATION) { playing = false; btn.textContent = '▶ Play'; show(window.DURATION - .001); return; } show(t); requestAnimationFrame(loop); };
+    btn.onclick = () => { playing = !playing; btn.textContent = playing ? '⏸ Pause' : '▶ Play'; if (playing) { t0 = +slider.value; start = performance.now(); audio.currentTime = t0; audio.play().catch(() => {}); loop(); } else audio.pause(); };
+    slider.oninput = () => { playing = false; btn.textContent = '▶ Play'; audio.pause(); show(+slider.value); };
+    addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); btn.click(); } if (e.code === 'ArrowRight') { slider.value = Math.min(window.DURATION, +slider.value + 1 / 30); slider.oninput(); } if (e.code === 'ArrowLeft') { slider.value = Math.max(0, +slider.value - 1 / 30); slider.oninput(); } });
+    show(0);
+  };
+
+  // hook: light leak di dalam render + mode player otomatis
+  const baseRender = MK.render;
+  MK.render = (t) => { baseRender(t); if (MK._leak) { const L = MK._leak, x = 50 + 40 * Math.sin(t * .35), y = 30 + 25 * Math.cos(t * .27);
+      L.d.style.background = `radial-gradient(circle at ${x}% ${y}%, ${L.color1}, transparent 45%), radial-gradient(circle at ${100 - x}% ${100 - y}%, ${L.color2}, transparent 40%)`; }
+    if (MK.on3d) MK.on3d(t); };
+  const baseSetup = MK.setup;
+  MK.setup = (o) => { baseSetup(o); window.renderFrame = MK.render; if (/player/.test(location.hash)) addEventListener('load', () => setTimeout(MK.player, 50)); };
+
   window.MK = MK;
 })();

@@ -12,8 +12,9 @@ Alurnya: ide → naskah → VO → art direction → animasi HTML → render per
 - `scripts/build_audio.py`: VO per scene + musik + SFX → `mix.mp3` + `plan.json`
 - `scripts/motion-kit.js`: library animasi (easing, transisi, tekstur, subtitle multi-bahasa, shake, counter, draw)
 - `scripts/map.mjs`: peta asli dari data Natural Earth
+- `scripts/mk3d.js`: modul 3D (three.js): model, lampu, bayangan, toon shading, kamera
 - `scripts/render.py`: HTML → MP4
-- `references/`: `styles.md` (contoh art direction), `motion-principles.md` (easing, timing, area aman), `fact-mode.md` (riset & anti-overclaim), `subtitles.md`, `integrations.md`
+- `references/`: `styles.md` (contoh art direction), `motion-principles.md` (easing, timing, area aman), `fact-mode.md` (riset & anti-overclaim), `subtitles.md`, `integrations.md`, `animation-toolkit.md` (frame-by-frame, morph, rig tulang/IK, 3D, efek ala AE)
 - `examples/`: contoh scene lengkap
 
 Kalau folder `scripts/` tidak ada (skill dipasang hanya dari SKILL.md), ambil dulu: `git clone --depth 1 https://github.com/indham2119/motion-format-saddam /tmp/mfs`, lalu pakai `/tmp/mfs/skills/motion-format-saddam` sebagai `<SKILL>`. Kalau clone gagal, tulis `render.py` dari kode di bagian paling bawah, lalu kerjakan sisanya secara manual (edge-tts + ffmpeg).
@@ -80,13 +81,15 @@ Aturan:
 - Selalu ada gerak sekunder selama scene tampil (drift parallax, partikel bertema, zoom 1→1,05).
 - Maksimal 6–8 kata di layar, satu kata kunci diberi warna aksen. Area aman ada di `references/motion-principles.md`.
 - Visual dibuat sendiri dari SVG, CSS, atau canvas. Tokoh nyata hanya sebagai siluet. Jangan pakai foto tokoh terkenal atau karakter berhak cipta.
+- **Teknik animasi lanjutan** (lihat `references/animation-toolkit.md`): gaya gambar tangan frame-by-frame (`MK.onTwos`, `MK.boil`, `MK.frames`), keyframe tween dan morph bentuk (`MK.tween`, `MK.morph`, `MK.blob`), karakter ber-rig tulang (`MK.rig`, `MK.pose`, `MK.ik2`, `MK.cycle.walk/wave`), 3D (`mk3d.js`), serta efek glow/glitch/mask/light leak/handheld (`MK.fx.*`). Pilih yang mendukung konsep, jangan semua sekaligus.
 - Mulai dari file di `examples/` yang paling dekat, tapi ganti art direction-nya.
 
 ## 6. Render & cek
 ```bash
-python3 render.py scene.html out.mp4 --w 1080 --h 1920 --audio mix.mp3     # 16:9: --w 1920 --h 1080
+python3 render.py scene.html out.mp4 --w 1080 --h 1920 --audio mix.mp3     # 16:9: --w 1920 --h 1080, motion blur: --mblur 2
 ffmpeg -i out.mp4 -vf "fps=1/3,scale=200:-1,tile=8x3" sheet.png             # lihat dengan Read
 ```
+- **Preview di browser:** buka `scene.html#player` (play, scrub, penanda scene, audio). Berguna untuk user yang ingin melihat sebelum render.
 - Sebelum render penuh, cek dulu beberapa frame (screenshot `renderFrame(t)` dengan Playwright; tunggu dengan `wait_for_function('!!window.renderFrame')`, bukan `'window.renderFrame'`, karena Playwright akan memanggil fungsinya).
 - Contact sheet: tidak ada teks terpotong atau keluar area aman, tidak bertabrakan dengan subtitle, tidak ada frame kosong, durasi sama dengan audio.
 - **Cek anti-generik.** Kalau satu saja jawabannya "ya", perbaiki dulu:
@@ -110,7 +113,7 @@ p.add_argument('--audio');a=p.parse_args()
 async def main():
     async with async_playwright() as pw:
         exe=(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux64/chrome') or [None])[0]
-        b=await pw.chromium.launch(executable_path=exe,args=['--no-sandbox'])
+        b=await pw.chromium.launch(executable_path=exe,args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files'])
         pg=await b.new_page(viewport={'width':a.w,'height':a.h})
         await pg.goto('file://'+os.path.abspath(a.html)); await pg.wait_for_function('window.renderFrame&&window.DURATION')
         await pg.evaluate('document.fonts.ready')

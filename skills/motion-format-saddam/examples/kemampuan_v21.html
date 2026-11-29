@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+body{background:#15131a;font-family:'Inter Display',sans-serif;color:#f4f1ea}
+.s{position:absolute;inset:0;opacity:0;overflow:hidden;background:#15131a}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.chip{position:absolute;left:70px;top:250px;display:flex;gap:14px;align-items:center;font:800 34px 'Inter Display';letter-spacing:2px}
+.chip b{background:#ff5a5f;color:#15131a;padding:6px 16px;border-radius:10px}
+.cap{position:absolute;left:70px;right:70px;top:1150px;font-family:'Archivo Black','Inter Display';font-size:78px;line-height:1.02;letter-spacing:-1px}
+.cap i{font-style:normal;color:#3ddc97}
+.sub{position:absolute;left:70px;right:70px;top:1340px;font-size:38px;color:#a9a3b3;font-weight:600}
+.panel{position:absolute;left:70px;top:340px;width:940px;height:760px;border-radius:28px;overflow:hidden}
+</style></head><body><div id="world" style="position:absolute;inset:0">
+
+<!-- s01 frame-by-frame -->
+<div class="s" id="s01">
+ <div class="panel" data-tex="paper"></div>
+ <svg class="full"><g id="draw1" stroke="#2a2420" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M140 1010 Q540 1000 940 1012"/><g id="onion"></g><ellipse id="ball" rx="70" ry="70" fill="#ff5a5f" fill-opacity=".9"/>
+  <path d="M760 520 l40 -40 M800 520 l-40 -40" stroke="#2a2420" opacity=".0"/></g>
+  <g id="flip" transform="translate(860,470)" stroke="#2a2420" stroke-width="6" fill="#ffd36b">
+   <g><circle r="44"/><path d="M0 -70 V-56 M0 56 V70 M-70 0 H-56 M56 0 H70" fill="none"/></g>
+   <g><circle r="44"/><path d="M-50 -50 L-40 -40 M40 40 L50 50 M-50 50 L-40 40 M40 -40 L50 -50" fill="none"/></g>
+   <g><circle r="46"/><path d="M0 -74 V-58 M0 58 V74 M-74 0 H-58 M58 0 H74 M-52 -52 L-42 -42 M42 42 L52 52" fill="none"/></g></g>
+  <text id="fc" x="140" y="420" font-family="Courier 10 Pitch,monospace" font-size="38" fill="#2a2420">F 001</text></svg>
+ <div class="chip"><b>01</b>FRAME-BY-FRAME</div>
+ <div class="cap" id="c1">Gambar tangan,<br><i>12 gambar/detik</i></div>
+ <div class="sub" id="u1">onion skin · garis pensil bergetar · squash &amp; stretch</div>
+</div>
+
+<!-- s02 vector tween / morph -->
+<div class="s" id="s02">
+ <svg class="full"><defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#ff9f43"/></linearGradient></defs>
+  <path id="blob" fill="url(#gm)" stroke="#f4f1ea" stroke-width="6"/>
+  <g id="pts2"></g>
+  <g transform="translate(140,1040)"><rect width="800" height="8" rx="4" fill="#2e2a36"/><g id="keys2"></g><rect id="ph2" x="0" y="-26" width="4" height="60" fill="#3ddc97"/></g></svg>
+ <div class="chip"><b>02</b>VECTOR TWEEN &amp; MORPH</div>
+ <div class="cap" id="c2">Lingkaran → bintang<br>→ <i>hati</i></div>
+ <div class="sub" id="u2">keyframe · interpolasi titik · easing</div>
+</div>
+
+<!-- s03 bone rig -->
+<div class="s" id="s03">
+ <svg class="full">
+  <g id="gnd"><path d="M60 1070 H1020" stroke="#2e2a36" stroke-width="6"/><g id="dash3"></g></g>
+  <g id="root"><g id="g-legs">
+   <g id="g-thighR"><path d="M565 820 L565 930" stroke="#3a6fb0" stroke-width="44" stroke-linecap="round"/><g id="g-shinR"><path d="M565 930 L565 1040" stroke="#3a6fb0" stroke-width="40" stroke-linecap="round"/><path d="M560 1050 h50" stroke="#2a2420" stroke-width="26" stroke-linecap="round"/></g></g>
+   <g id="g-thighL"><path d="M515 820 L515 930" stroke="#4b86d1" stroke-width="44" stroke-linecap="round"/><g id="g-shinL"><path d="M515 930 L515 1040" stroke="#4b86d1" stroke-width="40" stroke-linecap="round"/><path d="M510 1050 h50" stroke="#2a2420" stroke-width="26" stroke-linecap="round"/></g></g></g>
+   <g id="g-body">
+    <g id="g-armR"><path d="M590 670 L590 770" stroke="#e0464b" stroke-width="34" stroke-linecap="round"/><g id="g-foreR"><path d="M590 770 L590 860" stroke="#f2c7a5" stroke-width="30" stroke-linecap="round"/><circle cx="590" cy="872" r="20" fill="#f2c7a5"/></g></g>
+    <rect x="478" y="640" width="124" height="200" rx="40" fill="#ff5a5f"/>
+    <g id="g-head"><rect x="525" y="610" width="30" height="40" fill="#f2c7a5"/><circle cx="540" cy="570" r="62" fill="#f2c7a5"/><path d="M478 560 Q540 470 602 560 Q600 520 540 505 Q480 520 478 560Z" fill="#2a2420"/><circle cx="520" cy="575" r="7" fill="#2a2420"/><circle cx="562" cy="575" r="7" fill="#2a2420"/><path id="mouth" d="M522 600 Q541 614 560 600" stroke="#2a2420" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+    <g id="g-armL"><path d="M490 670 L490 770" stroke="#ff7a7e" stroke-width="34" stroke-linecap="round"/><g id="g-foreL"><path d="M490 770 L490 860" stroke="#f2c7a5" stroke-width="30" stroke-linecap="round"/><circle cx="490" cy="872" r="20" fill="#f2c7a5"/></g></g>
+   </g></g>
+  <g id="bones" opacity="0"></g></svg>
+ <div class="chip"><b>03</b>RIG TULANG &amp; CUT-OUT</div>
+ <div class="cap" id="c3">Jalan, melambai,<br><i>bernapas</i></div>
+ <div class="sub" id="u3">bone · pivot · siklus jalan · pose-to-pose</div>
+</div>
+
+<!-- s04 3D -->
+<div class="s" id="s04"><canvas id="gl"></canvas>
+ <div class="chip"><b>04</b>3D</div>
+ <div class="cap" id="c4">Cahaya, bayangan,<br><i>kamera bergerak</i></div>
+ <div class="sub" id="u4">model · toon shading · outline · keyframe kamera</div>
+</div>
+
+<!-- s05 AE effects -->
+<div class="s" id="s05">
+ <div id="hh5" style="position:absolute;inset:0">
+  <div id="panel5" style="position:absolute;left:70px;top:340px;width:940px;height:760px;border-radius:28px;background:radial-gradient(circle at 30% 30%,#ff9f43,#ff5a5f 40%,#5b2a86 80%)"></div>
+  <svg class="full"><circle id="ring5" cx="540" cy="720" r="210" fill="none" stroke="#fff" stroke-width="14"/><g id="bar5"><rect x="530" y="470" width="20" height="250" rx="10" fill="#3ddc97"/></g></svg>
+  <div id="t5" style="position:absolute;left:0;right:0;top:640px;text-align:center;font:900 150px 'Archivo Black';letter-spacing:-2px;color:#fff">MOTION</div>
+ </div>
+ <div class="chip"><b>05</b>EFEK MOTION GRAPHICS</div>
+ <div class="cap" id="c5">Glow, glitch, mask,<br><i>motion blur</i></div>
+ <div class="sub" id="u5">wiggle · light leak · handheld · RGB split</div>
+</div>
+
+<!-- s06 CTA / player -->
+<div class="s" id="s06">
+ <div style="position:absolute;left:70px;top:330px;width:940px;height:620px;border-radius:28px;background:#1f1c26;border:2px solid #2e2a36;overflow:hidden">
+  <div style="position:absolute;left:0;right:0;top:0;bottom:120px;background:linear-gradient(135deg,#ff5a5f,#5b2a86)"><div id="mini6" style="position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border-radius:50%;background:#fff"></div></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:120px;display:flex;align-items:center;gap:24px;padding:0 30px">
+   <div style="width:80px;height:64px;border-radius:12px;background:#ff5a5f;display:flex;align-items:center;justify-content:center;font-size:34px">▶</div>
+   <div style="flex:1;position:relative;height:10px;border-radius:5px;background:#2e2a36"><div id="ph6" style="position:absolute;left:0;top:-18px;width:6px;height:46px;background:#3ddc97;border-radius:3px"></div><div id="mk6"></div></div></div></div>
+ <div class="cap" id="c6" style="top:1020px">Dibuat dari <i>chat.</i></div>
+ <div id="repo6" style="position:absolute;left:70px;right:70px;top:1150px;padding:30px 36px;border-radius:24px;background:#f4f1ea;color:#15131a">
+  <div style="font:900 60px 'Archivo Black'">motion-format-saddam</div><div style="font-size:34px;font-weight:600;color:#5b5566;margin-top:6px">github.com/indham2119/motion-format-saddam · gratis</div></div>
+</div>
+</div>
+<script src="../scripts/motion-kit.js"></script><script src="node_modules/three/build/three.min.js"></script><script src="../scripts/mk3d.js"></script>
+<script>
+const PLAN=[{"id": "s01", "a": 0.0, "b": 6.284, "voDur": 5.784, "text": "Animasi gambar tangan, frame demi frame, lengkap dengan garis yang bergetar khas pensil."}, {"id": "s02", "a": 6.284, "b": 11.92, "voDur": 5.136, "text": "Bentuk vektor yang berubah mulus, dari lingkaran jadi bintang, lalu jadi hati."}, {"id": "s03", "a": 11.92, "b": 19.884, "voDur": 7.464, "text": "Karakter dengan rig tulang. Bisa berjalan, melambai, dan bernapas, tanpa digambar ulang."}, {"id": "s04", "a": 19.884, "b": 26.024, "voDur": 5.64, "text": "Objek tiga dimensi, dengan cahaya, bayangan, dan kamera yang bergerak."}, {"id": "s05", "a": 26.024, "b": 33.1, "voDur": 6.576, "text": "Efek motion graphics: glow, glitch, mask, cahaya bocor, sampai motion blur."}, {"id": "s06", "a": 33.1, "b": 41.864, "voDur": 6.264, "text": "Semuanya dibuat lewat chat, dengan skill motion format saddam. Gratis di GitHub."}];
+MK.setup({plan:PLAN,w:1080,h:1920,progress:'#ff5a5f',dustColor:'#fff3dd',vignette:.45});
+const {cl,ease,back,eio,prog,tween}=MK;
+// pop helper for chip/cap/sub
+const intro=(i,lt)=>{MK.pop(el('c'+i),lt-.25);MK.pop(el('u'+i),lt-.6)};
+const maskIn=(id,lt,type)=>{if(lt<.9)MK.fx.mask(el(id),ease(cl((lt+.25)/.8)),type);else el(id).style.clipPath=''};
+
+// s01 frame-by-frame bouncing ball with onion skin
+const onion=el('onion');onion.innerHTML=[1,2,3].map(()=>'<ellipse fill="none" stroke="#2a2420" stroke-width="4"/>').join('');
+const ballAt=t=>{const T=1.1,p=(t%T)/T,h=Math.abs(Math.sin(p*Math.PI)),y=1010-70-h*420,sq=1-Math.pow(1-h,8);const squash=h<.08?(1-h/.08):0;
+ return{x:220+((t*170)%640),y:y+squash*20,rx:70*(1+.35*squash-.12*(1-sq)*(h>.08)),ry:70*(1-.35*squash+.18*(1-sq)*(h>.08))}};
+MK.scene('s01',lt=>{const tq=MK.onTwos(lt);const b=ballAt(tq),B=el('ball');B.setAttribute('cx',b.x);B.setAttribute('cy',b.y);B.setAttribute('rx',b.rx);B.setAttribute('ry',b.ry);
+ [...onion.children].forEach((e,i)=>{const o=ballAt(Math.max(0,tq-(i+1)/12));e.setAttribute('cx',o.x);e.setAttribute('cy',o.y);e.setAttribute('rx',o.rx);e.setAttribute('ry',o.ry);e.setAttribute('opacity',.35-i*.1)});
+ MK.boil(el('draw1'),lt,{amount:5});MK.boil(el('flip'),lt+.05,{amount:4});MK.frames(el('flip'),lt,8);
+ el('fc').textContent='F '+String(Math.floor(tq*12)+1).padStart(3,'0');intro(1,lt)});
+
+// s02 morph circle->star->heart
+const N=20,C0=MK.ring(540,720,230,N),STAR=[...Array(N)].map((_,i)=>{const a=i/N*Math.PI*2-Math.PI/2,r=i%2?120:280;return[540+Math.cos(a)*r,720+Math.sin(a)*r]});
+const HEART=[...Array(N)].map((_,i)=>{const a=i/N*Math.PI*2,x=16*Math.pow(Math.sin(a),3),y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));return[540+x*15,700+y*15]});
+const K2=[[0,C0],[1.2,C0],[2.2,STAR],[3.2,STAR],[4.2,HEART]];el('keys2').innerHTML=K2.filter((k,i)=>i!==1&&i!==3).map(k=>`<rect x="${k[0]/4.6*800-10}" y="-10" width="20" height="20" transform="rotate(45 ${k[0]/4.6*800} 0)" fill="#ff9f43"/>`).join('');
+el('pts2').innerHTML=[...Array(N)].map(()=>'<circle r="7" fill="#3ddc97"/>').join('');
+MK.scene('s02',lt=>{maskIn('s02',lt,'circle');const flat=tween(K2.map(([t,p])=>[t,p.flat(),MK.eio]),lt),pts=[];for(let i=0;i<N;i++)pts.push([flat[2*i],flat[2*i+1]]);
+ el('blob').setAttribute('d',MK.blob(pts));el('blob').setAttribute('transform',`rotate(${MK.wiggle(lt,.6,6)} 540 720)`);
+ [...el('pts2').children].forEach((c,i)=>{c.setAttribute('cx',pts[i][0]);c.setAttribute('cy',pts[i][1])});el('ph2').setAttribute('x',cl(lt/4.6)*800);intro(2,lt)});
+
+// s03 rig
+const R=MK.rig({body:['g-body',540,820],head:['g-head',540,650],armL:['g-armL',490,670],forearmL:['g-foreL',490,770],armR:['g-armR',590,670],forearmR:['g-foreR',590,770],
+ thighL:['g-thighL',515,820],shinL:['g-shinL',515,930],thighR:['g-thighR',565,820],shinR:['g-shinR',565,930]});
+el('dash3').innerHTML=[...Array(14)].map((_,i)=>`<rect class="d3" y="1090" width="50" height="6" fill="#2e2a36"/>`).join('');
+const J=[[540,820],[540,650],[490,670],[490,770],[590,670],[590,770],[515,930],[565,930]];el('bones').innerHTML=J.map(j=>`<circle cx="${j[0]}" cy="${j[1]}" r="11" fill="#3ddc97" stroke="#15131a" stroke-width="4"/>`).join('');
+MK.scene('s03',lt=>{maskIn('s03',lt,'wipe');const w=cl((lt-3.6)/.6),wk=MK.cycle.walk(lt,1.5,1-w),wv=MK.cycle.wave(lt),br=MK.cycle.breathe(lt);
+ const pose={...wk,body:wk.body+br.body,head:br.head,armR:MK.lerp(wk.armR,wv.armR,ease(w)),forearmR:MK.lerp(wk.forearmR,wv.forearmR,ease(w))};
+ MK.pose(R,pose);el('root').setAttribute('transform',`translate(0 ${wk.bob})`);
+ document.querySelectorAll('.d3').forEach((d,i)=>d.setAttribute('x',((i*75-lt*140*(1-w))%1050+1050)%1050));
+ el('bones').setAttribute('opacity',lt>5.5?.9*cl((lt-5.5)/.3):0);
+ el('mouth').setAttribute('d',w>.5?'M520 598 Q541 622 562 598':'M522 600 Q541 614 560 600');intro(3,lt)});
+
+// s04 3D
+const W3=MK3D.init({canvas:'gl',w:1080,h:1920,bg:'#15131a',look:'toon',groundY:-1.4});const T=W3.THREE;
+const pts=[];for(let i=0;i<10;i++){const a=i/10*Math.PI*2+Math.PI/2,r=i%2?.55:1.25;pts.push([Math.cos(a)*r,Math.sin(a)*r])}
+const star=W3.add(MK3D.extrude(pts,.45,{color:'#ff9f43',type:'toon'}));MK3D.outline(star,'#15131a',.05);
+const balls=[['#ff5a5f',0],['#3ddc97',2.1],['#7aa7ff',4.2]].map(([c,o])=>{const m=W3.add(MK3D.mesh('sphere',{size:.55,color:c,type:'toon'}));MK3D.outline(m,'#15131a',.06);m.userData.o=o;return m});
+const base=W3.add(MK3D.mesh('cylinder',{r:1.6,h:.25,color:'#2e2a36',type:'toon',pos:[0,-1.28,0]}));
+MK.on3d=null;const s4=PLAN.find(p=>p.id==='s04');
+MK.scene('s04',lt=>{maskIn('s04',lt,'iris');star.rotation.set(.25*Math.sin(lt),lt*1.4,0);star.position.y=.4+.15*Math.sin(lt*2);
+ balls.forEach(b=>{const a=lt*1.6+b.userData.o;b.position.set(Math.cos(a)*2.3,-.6+.35*Math.abs(Math.sin(lt*3+b.userData.o)),Math.sin(a)*2.3)});
+ MK3D.camKeys([[0,[0,1,16]],[2.5,[6,3.5,13]],[5.5,[-5,1.5,12.5]]],lt,[0,-1.3,0]);W3.renderer.render(W3.scene,W3.camera);intro(4,lt)});
+
+// s05 AE fx
+MK.lightLeak();
+MK.scene('s05',lt=>{maskIn('s05',lt,'blinds');MK.fx.handheld(el('hh5'),lt,7);
+ MK.fx.mask(el('panel5'),ease(cl((lt-.2)/1)),'circle',{x:'50%',y:'50%'});
+ const t5=el('t5');MK.fx.chroma(t5,4+3*Math.abs(MK.wiggle(lt,3,1)));if(lt<1.2||(lt>3&&lt<3.5))MK.fx.glitch(t5,lt,1);else{t5.style.transform='';t5.style.filter=''}
+ if(lt>.3&&lt<.7)MK.shake((1-(lt-.3)/.4)*16);
+ MK.fx.glow(el('ring5'),'#ffd36b',22,.6+.4*Math.sin(lt*4));el('ring5').setAttribute('r',210+10*Math.sin(lt*4));
+ el('bar5').setAttribute('transform',`rotate(${lt*520} 540 720)`);intro(5,lt)});
+
+// s06 CTA
+el('mk6').innerHTML=PLAN.map(p=>`<div style="position:absolute;left:${p.a/PLAN.at(-1).b*100}%;top:-8px;width:3px;height:26px;background:#5b5566"></div>`).join('');
+MK.scene('s06',lt=>{maskIn('s06',lt,'circle');el('ph6').style.left=(cl(lt/6)*100)+'%';el('mini6').style.transform=`translate(${Math.sin(lt*2)*200}px,${Math.cos(lt*3)*80}px) scale(${1+.2*Math.sin(lt*5)})`;
+ MK.pop(el('c6'),lt-.4);const k=back(cl((lt-1.2)/.5));el('repo6').style.opacity=cl(k);el('repo6').style.transform=`scale(${.85+.15*k})`});
+</script></body></html>
