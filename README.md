@@ -4,7 +4,7 @@ Claude skill untuk membuat video motion graphics MP4 dari chat: naskah → voice
 
 ## Isi
 - `skills/motion-format-saddam/SKILL.md` — instruksi skill
-- `skills/motion-format-saddam/scripts/render.py` (path relatif ke folder skill) — render `scene.html` jadi MP4 (`python3 render.py scene.html out.mp4 --audio vo.mp3`)
+- `skills/motion-format-saddam/scripts/render.py` — render `scene.html` jadi MP4 (`python3 render.py scene.html out.mp4 --audio vo.mp3`)
 - `skills/motion-format-saddam/examples/` — contoh scene: Octopus Fact (9:16), gaya Sriwijaya, Majapahit
 
 ## Pasang
