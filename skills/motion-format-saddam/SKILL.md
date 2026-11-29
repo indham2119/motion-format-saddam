@@ -27,8 +27,10 @@ Kalau folder `scripts/` tidak ada (skill dipasang hanya dari SKILL.md), ambil du
 - **Sandbox cloud (Claude web/HP):** `pip install --break-system-packages edge-tts playwright numpy`. Server Edge-TTS biasanya diblok di sini. Kalau chat tersambung ke komputer user (Desktop Commander / device bash), jalankan `build_audio.py` di komputer itu lalu bawa `mix.mp3` + `plan.json` ke sandbox. Kalau tidak tersambung, VO dilewati dan naskahnya ikut dikirim.
 - Buat folder kerja baru per video. Salin `motion-kit.js` dan `render.py` ke sana.
 
-## 1. Intake (satu kali tanya, pakai AskUserQuestion)
+## 1. Intake (satu kali tanya)
 Yang sudah dijawab user tidak perlu ditanyakan lagi. Kalau tidak dijawab, pakai default.
+- **Di aplikasi Claude (ada tool `show_widget` / visualizer):** tampilkan form pilihan dari `references/intake-form.html` (panggil `read_me` modul `elicitation` dulu, lalu `show_widget` dengan isi file itu apa adanya; buang grup yang sudah dijawab user). Form ini memuat topik, 10 preset + Custom, format, durasi, suara, dan subtitle. Jawaban datang di pesan berikutnya.
+- **Di Claude Code / tanpa visualizer:** pakai AskUserQuestion (maksimal 4 pertanyaan, maksimal 4 opsi per pertanyaan).
 - Format: **9:16** (1080x1920, default) atau 16:9 (1920x1080) · Durasi: **30 dtk** / 60 / 90
 - Suara: **id-ID-ArdiNeural** / id-ID-GadisNeural / en-US-GuyNeural / en-US-JennyNeural (channel Fact) / tanpa VO
 - Subtitle: tidak ada / bahasa VO / bahasa lain (EN, 中文, dst., maksimal 3)

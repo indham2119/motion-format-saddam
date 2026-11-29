@@ -122,6 +122,8 @@ const DEF={format:'9:16',dur:'30',style:'auto',mode:'biasa',voice:'id-ID-ArdiNeu
 const IDEAS=[['Danau Toba','Kenapa Danau Toba terbentuk?','fakta','peta'],['350 tahun dijajah?','Indonesia dijajah Belanda 350 tahun: benar atau mitos?','debat','arsip'],['Sriwijaya','Sriwijaya, kerajaan besar yang namanya sempat hilang','fakta','songket'],['Gurita 3 jantung','Kenapa gurita punya tiga jantung?','fakta','fakta-ceria'],['Kenapa langit biru?','Kenapa langit berwarna biru? (untuk anak-anak)','fakta','kartun']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem('mfs-pb')||'{}'))}catch(e){st={...DEF}}
+for(const k of ['format','dur','style','mode','voice','mood','flow'])if(!O[k].some(o=>o[0]===st[k]))st[k]=DEF[k];
+if(!Array.isArray(st.subs)||!st.subs.every(v=>O.subs.some(o=>o[0]===v)))st.subs=['none'];
 const $=id=>document.getElementById(id);
 document.querySelectorAll('.opts').forEach(box=>{const n=box.dataset.name,multi=box.dataset.multi;
  box.innerHTML=O[n].map(([v,l,h],i)=>`<label class="opt"><input type="${multi?'checkbox':'radio'}" name="${n}" value="${esc(v)}" id="${n}-${i}"><span>${esc(l)}${h?`<em>${esc(h)}</em>`:''}</span></label>`).join('')});
@@ -133,12 +135,12 @@ function build(){
  L.push(`Pakai skill motion-format-saddam.`);
  L.push(`Buatkan video motion ${st.format} (${st.format==='9:16'?'vertikal untuk TikTok/Reels/Shorts':'horizontal untuk YouTube'}), durasi sekitar ${st.dur} detik, tentang:`);
  L.push(`"${t}"`);L.push('');
- L.push(`- Preset gaya: ${st.style==='auto'?'pilihkan preset yang paling cocok dengan topik':st.style==='custom'?'custom (buat art direction khusus dari topik)':st.style+' ('+label('style',st.style)+')'}`);
+ L.push(`- Preset gaya: ${st.style==='auto'?'pilihkan preset yang paling cocok dengan topik':st.style==='custom'?'custom (buat art direction khusus dari topik)':st.style+(label('style',st.style).toLowerCase()!==st.style?' ('+label('style',st.style)+')':'')}`);
  L.push(`- Suara: ${st.voice==='none'?'tanpa voiceover (teks dan musik saja)':st.voice+' (Edge-TTS)'}`);
  const subs=st.subs.filter(s=>s!=='none');L.push(`- Subtitle: ${subs.length?subs.join(' + ')+(subs.length>1?' (tampil bersamaan)':''):'tidak perlu'}`);
  L.push(`- Musik latar: ${st.mood==='auto'?'pilihkan mood yang cocok':st.mood==='none'?'tanpa musik':st.mood}, plus SFX transisi`);
- if(st.mode==='fakta')L.push('- Mode fakta: riset web dulu, cek setiap angka/tahun/nama, sertakan sumber.md, jangan overclaim');
- if(st.mode==='debat')L.push('- Mode debat: hook berupa pertanyaan, tampilkan dua sisi dengan bukti, jangan memihak, tutup dengan ajakan komentar; sertakan sumber.md');
+ if(st.mode==='fakta')L.push('- Mode fakta: riset web dulu, cek setiap angka/tahun/nama, jangan overclaim');
+ if(st.mode==='debat')L.push('- Mode debat: hook berupa pertanyaan, tampilkan dua sisi dengan bukti, jangan memihak, tutup dengan ajakan komentar');
  L.push('- Alur antar-scene harus nyambung seperti satu cerita');
  L.push('- Akhiri dengan slide Sumber: hanya jurnal, lembaga resmi, universitas, arsip/museum, atau buku (tanpa Wikipedia & portal berita)');
  if(st.notes.trim())L.push(`- Catatan: ${st.notes.trim()}`);

@@ -1,0 +1,70 @@
+<form class="elicit">
+  <div class="elicit-header">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path d="M11.586 2a1.5 1.5 0 0 1 1.06.44l2.914 2.914a1.5 1.5 0 0 1 .44 1.06V16.5a1.5 1.5 0 0 1-1.5 1.5h-9a1.5 1.5 0 0 1-1.492-1.347L4 16.5v-13A1.5 1.5 0 0 1 5.5 2zM5.5 3a.5.5 0 0 0-.5.5v13a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V7h-2.5A1.5 1.5 0 0 1 11 5.5V3zm7.04 10.304a.5.5 0 0 1 .92.392c-.295.69-.871 1.304-1.66 1.304-.487 0-.892-.234-1.2-.574-.309.34-.713.574-1.2.574-.486 0-.892-.233-1.2-.574-.31.34-.714.574-1.2.574a.5.5 0 0 1 0-1c.212 0 .52-.18.74-.696l.034-.067a.5.5 0 0 1 .886.067c.221.516.528.696.74.696.213 0 .52-.18.74-.696l.035-.067a.5.5 0 0 1 .885.067c.22.516.527.696.74.696s.519-.18.74-.696m0-4a.5.5 0 0 1 .92.392c-.295.69-.871 1.304-1.66 1.304-.487 0-.892-.234-1.2-.574-.309.34-.713.574-1.2.574-.486 0-.892-.233-1.2-.574-.31.34-.714.574-1.2.574a.5.5 0 0 1 0-1c.212 0 .52-.18.74-.696l.034-.067a.5.5 0 0 1 .886.067c.221.516.528.696.74.696.213 0 .52-.18.74-.696l.035-.067a.5.5 0 0 1 .885.067c.22.516.527.696.74.696s.519-.18.74-.696M12 5.5a.5.5 0 0 0 .5.5h2.293L12 3.207z"/></svg>
+    <span>Video details</span>
+  </div>
+  <div class="elicit-body">
+    <div class="elicit-group">
+      <label class="elicit-question">Video tentang apa?</label>
+      <textarea class="elicit-textarea" data-name="topik" placeholder="Kenapa Danau Toba terbentuk?"></textarea>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Pakai preset gaya yang mana?</label>
+      <div class="elicit-pills" data-name="preset" data-multi="false">
+        <button type="button" class="elicit-pill" data-value="auto" style="border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;text-align:left;min-width:190px;box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-wand" style="font-size:18px" aria-hidden="true"></i><span><span style="font-size:13px;font-weight:500">Pilihkan</span><br><span style="font-size:11px;color:var(--text-muted)">Sesuai topik</span></span></button>
+        <button type="button" class="elicit-pill" data-value="arsip" style="border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;text-align:left;min-width:190px;box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-stamp" style="font-size:18px" aria-hidden="true"></i><span><span style="font-size:13px;font-weight:500">Arsip</span><br><span style="font-size:11px;color:var(--text-muted)">Mitos vs fakta, stempel</span></span></button>
+        <button type="button" class="elicit-pill" data-value="songket" style="border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;text-align:left;min-width:190px;box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-crown" style="font-size:18px" aria-hidden="true"></i><span><span style="font-size:13px;font-weight:500">Songket emas</span><br><span style="font-size:11px;color:var(--text-muted)">Sejarah Nusantara</span></span></button>
+        <button type="button" class="elicit-pill" data-value="peta" style="border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;text-align:left;min-width:190px;box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-map-pin" style="font-size:18px" aria-hidden="true"></i><span><span style="font-size:13px;font-weight:500">Peta</span><br><span style="font-size:11px;color:var(--text-muted)">Rute dan lokasi asli</span></span></button>
+        <button type="button" class="elicit-pill" data-value="neon" style="border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;text-align:left;min-width:190px;box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-bolt" style="font-size:18px" aria-hidden="true"></i><span><span style="font-size:13px;font-weight:500">Neon</span><br><span style="font-size:11px;color:var(--text-muted)">Promo, teknologi, data</span></span></button>
+        <button type="button" class="elicit-pill" data-value="fakta-ceria" style="border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;text-align:left;min-width:190px;box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-bulb" style="font-size:18px" aria-hidden="true"></i><span><span style="font-size:13px;font-weight:500">Fakta ceria</span><br><span style="font-size:11px;color:var(--text-muted)">Hewan, sains, Fact</span></span></button>
+        <button type="button" class="elicit-pill" data-value="sinematik" style="border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;text-align:left;min-width:190px;box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-moon" style="font-size:18px" aria-hidden="true"></i><span><span style="font-size:13px;font-weight:500">Sinematik</span><br><span style="font-size:11px;color:var(--text-muted)">Misteri, bencana, alam</span></span></button>
+        <button type="button" class="elicit-pill" data-value="komik" style="border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;text-align:left;min-width:190px;box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-message-circle" style="font-size:18px" aria-hidden="true"></i><span><span style="font-size:13px;font-weight:500">Komik</span><br><span style="font-size:11px;color:var(--text-muted)">Panel dan balon kata</span></span></button>
+        <button type="button" class="elicit-pill" data-value="cat-air" style="border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;text-align:left;min-width:190px;box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-brush" style="font-size:18px" aria-hidden="true"></i><span><span style="font-size:13px;font-weight:500">Cat air</span><br><span style="font-size:11px;color:var(--text-muted)">Alam, kisah, anak</span></span></button>
+        <button type="button" class="elicit-pill" data-value="kartun" style="border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;text-align:left;min-width:190px;box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-mood-smile" style="font-size:18px" aria-hidden="true"></i><span><span style="font-size:13px;font-weight:500">Kartun maskot</span><br><span style="font-size:11px;color:var(--text-muted)">Maskot bicara</span></span></button>
+        <button type="button" class="elicit-pill" data-value="3d" style="border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;text-align:left;min-width:190px;box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-cube" style="font-size:18px" aria-hidden="true"></i><span><span style="font-size:13px;font-weight:500">3D toon</span><br><span style="font-size:11px;color:var(--text-muted)">Objek 3D, produk</span></span></button>
+        <button type="button" class="elicit-pill" data-value="custom" style="border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;text-align:left;min-width:190px;box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-palette" style="font-size:18px" aria-hidden="true"></i><span><span style="font-size:13px;font-weight:500">Custom</span><br><span style="font-size:11px;color:var(--text-muted)">Art direction khusus</span></span></button>
+      </div>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Format apa?</label>
+      <div class="elicit-pills" data-name="format" data-multi="false">
+        <button type="button" class="elicit-pill" data-value="9:16" style="width:120px;border-radius:12px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 1px 2px rgba(0,0,0,0.04)"><svg width="48" height="36" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="17" y="2" width="14" height="32" rx="2"/></svg><span style="font-size:13px;font-weight:500">9:16 TikTok</span></button>
+        <button type="button" class="elicit-pill" data-value="16:9" style="width:120px;border-radius:12px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 1px 2px rgba(0,0,0,0.04)"><svg width="48" height="36" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="40" height="22" rx="2"/></svg><span style="font-size:13px;font-weight:500">16:9 YouTube</span></button>
+      </div>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Berapa lama?</label>
+      <div class="elicit-pills" data-name="durasi" data-multi="false">
+        <button type="button" class="elicit-pill" data-value="30 detik">30 dtk</button>
+        <button type="button" class="elicit-pill" data-value="45 detik">45 dtk</button>
+        <button type="button" class="elicit-pill" data-value="60 detik">60 dtk</button>
+        <button type="button" class="elicit-pill" data-value="90 detik">90 dtk</button>
+      </div>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Suara siapa?</label>
+      <div class="elicit-pills" data-name="suara" data-multi="false">
+        <button type="button" class="elicit-pill" data-value="id-ID-ArdiNeural">Ardi (ID pria)</button>
+        <button type="button" class="elicit-pill" data-value="id-ID-GadisNeural">Gadis (ID wanita)</button>
+        <button type="button" class="elicit-pill" data-value="en-US-GuyNeural">Guy (EN pria)</button>
+        <button type="button" class="elicit-pill" data-value="en-US-JennyNeural">Jenny (EN wanita)</button>
+        <button type="button" class="elicit-pill" data-value="tanpa VO">Tanpa suara</button>
+      </div>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Subtitle bahasa apa? (boleh lebih dari satu)</label>
+      <div class="elicit-pills" data-name="subtitle" data-multi="true">
+        <button type="button" class="elicit-pill" data-value="tidak ada">Tidak ada</button>
+        <button type="button" class="elicit-pill" data-value="Indonesia">Indonesia</button>
+        <button type="button" class="elicit-pill" data-value="Inggris">English</button>
+        <button type="button" class="elicit-pill" data-value="Mandarin">中文</button>
+        <button type="button" class="elicit-pill" data-value="Lainnya" data-other>Lainnya</button>
+      </div>
+      <input type="text" class="elicit-other" data-for="subtitle" placeholder="Jepang, Arab" hidden>
+    </div>
+  </div>
+  <div class="elicit-footer">
+    <button type="button" class="elicit-skip">Skip</button>
+    <button type="button" class="elicit-submit">Continue</button>
+  </div>
+</form>
