@@ -1,0 +1,12 @@
+{
+  "name": "motion-format-saddam",
+  "owner": { "name": "Saddam Ramadhan", "url": "https://github.com/indham2119" },
+  "plugins": [
+    {
+      "name": "motion-format-saddam",
+      "source": "./",
+      "description": "Buat video motion graphics MP4 dari chat: naskah, animasi HTML, voiceover Edge-TTS, caption.",
+      "version": "1.0.0"
+    }
+  ]
+}
