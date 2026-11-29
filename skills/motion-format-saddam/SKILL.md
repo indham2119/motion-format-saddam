@@ -130,7 +130,7 @@ async def main():
         await pg.evaluate('document.fonts.ready')
         dur=await pg.evaluate('window.DURATION'); n=int(dur*a.fps)
         cmd=['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(a.fps),'-i','-']
-        if a.audio: cmd+=['-i',a.audio,'-c:a','aac','-b:a','192k','-shortest']
+        if a.audio: cmd+=['-i',a.audio,'-af','apad','-c:a','aac','-b:a','192k','-t',f'{dur:.3f}']
         cmd+=['-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',a.out]
         ff=subprocess.Popen(cmd,stdin=subprocess.PIPE)
         for i in range(n):
