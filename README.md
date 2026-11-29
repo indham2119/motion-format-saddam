@@ -13,7 +13,7 @@
 - **Musik & SFX otomatis**: musik latar disintesis sendiri (bebas royalti, 4 mood), whoosh di setiap transisi, boom di momen penekanan, dan volume musik turun otomatis saat ada suara.
 - **Subtitle multi-bahasa**: sampai 3 bahasa sekaligus (EN, 中文, 日本語, …), sinkron dengan VO.
 - **Peta asli gaya Google Maps**: garis pantai dari data Natural Earth, pin yang jatuh, rute yang tumbuh, kamera zoom. Bisa untuk wilayah mana pun.
-- **6 preset gaya**: Arsip/Konspirasi, Songket Emas, Peta, Neon, Fakta Ceria, Malam Sinematik. Masing-masing punya contoh lengkap.
+- **Art direction per topik**: setiap video dapat konsep, palet, font, dan tekstur sendiri yang diturunkan dari topiknya, ditambah cek anti-generik sebelum dikirim. Tersedia 6 contoh gaya sebagai inspirasi: Arsip, Songket Emas, Peta, Neon, Fakta Ceria, Malam Sinematik.
 - **motion-kit.js**: library animasi (easing, transisi, tekstur kertas/kayu/songket, stempel + layar bergetar, angka berjalan, garis yang tergambar).
 - **Mode fakta & debat anti-overclaim**: riset web wajib, daftar sumber ikut dikirim, hook berbentuk pertanyaan, dua sisi ditampilkan adil.
 - **Naskah dicek dulu**: Claude mengirim naskah (VO + subtitle + rencana visual) sebelum render.
