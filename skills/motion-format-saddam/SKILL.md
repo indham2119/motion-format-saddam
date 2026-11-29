@@ -7,6 +7,13 @@ description: "Buat video motion graphics MP4 dari chat (9:16 Reels/TikTok/Shorts
 
 Alur kerjanya: ide → naskah → voiceover → animasi HTML → render tiap frame → MP4. Tidak butuh After Effects atau ElevenLabs.
 
+## 0. Cek kebutuhan (sekali di awal)
+Skill ini butuh Python 3, ffmpeg, edge-tts, Playwright, dan Chromium.
+- **Claude Code / komputer user:** jalankan `bash <folder skill ini>/scripts/setup.sh`. Script ini mengecek semuanya dan memasang yang belum ada (brew di macOS, apt di Linux, pip untuk paket Python). Kalau Homebrew atau sudo diminta, beri tahu user dan tunggu persetujuannya.
+- **Windows:** `winget install Python.Python.3.12 Gyan.FFmpeg`, lalu `pip install edge-tts playwright` dan `python -m playwright install chromium`.
+- **Sandbox cloud (Claude web/HP):** pasang paket yang kurang dengan pip (`--break-system-packages`). Server Edge-TTS biasanya diblok di sini. Kalau chat tersambung ke komputer user lewat aplikasi desktop, buat VO di komputer itu, lalu bawa MP3-nya ke sandbox. Kalau tidak, ikuti fallback di langkah 3.
+Kalau `scripts/render.py` ada di folder skill, pakai file itu. Kalau tidak ada, tulis ulang dari kode di langkah 5.
+
 ## 1. Intake (satu kali tanya, pakai AskUserQuestion)
 Yang sudah dijawab di prompt tidak perlu ditanyakan lagi. Kalau tidak dijawab, pakai default.
 - Format: 9:16 (1080x1920, default) atau 16:9 (1920x1080)
@@ -60,7 +67,7 @@ window.renderFrame=t=>{for(const s of SCENES){const el=document.getElementById(s
 ```
 
 ## 5. Render (render.py)
-Tulis file ini lalu jalankan: `python3 render.py scene.html out.mp4 --w 1080 --h 1920 --audio vo.mp3`. Untuk 16:9 pakai `--w 1920 --h 1080`.
+Pakai `scripts/render.py` dari folder skill, atau tulis ulang dari kode di bawah. Jalankan: `python3 render.py scene.html out.mp4 --w 1080 --h 1920 --audio vo.mp3`. Untuk 16:9 pakai `--w 1920 --h 1080`.
 ```python
 #!/usr/bin/env python3
 import argparse, asyncio, subprocess, os, glob
