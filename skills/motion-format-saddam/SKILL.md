@@ -69,7 +69,7 @@ Aturan: semua gerak dihitung dari `lt` (tanpa CSS animation, setTimeout, atau ra
 python3 render.py scene.html out.mp4 --w 1080 --h 1920 --audio mix.mp3     # 16:9: --w 1920 --h 1080
 ffmpeg -i out.mp4 -vf "fps=1/3,scale=200:-1,tile=8x3" sheet.png             # lihat dengan Read
 ```
-Sebelum render penuh, cek dulu beberapa frame (screenshot `renderFrame(t)`). Lalu cek contact sheet: tidak ada teks terpotong, tidak bertabrakan dengan subtitle, tidak ada frame kosong, durasi sama dengan audio. Perbaiki, lalu render ulang.
+Sebelum render penuh, cek dulu beberapa frame (screenshot `renderFrame(t)` dengan Playwright; tunggu dengan `wait_for_function('!!window.renderFrame')`, bukan `'window.renderFrame'`, karena Playwright akan memanggil fungsinya). Lalu cek contact sheet: tidak ada teks terpotong, tidak bertabrakan dengan subtitle, tidak ada frame kosong, durasi sama dengan audio. Perbaiki, lalu render ulang.
 
 ## 7. Kirim
 MP4 + `naskah.txt` + `sumber.md` (mode fakta) + saran judul/hashtag. Sebutkan dengan jujur apa yang disederhanakan (misalnya bentuk danau di peta itu ilustrasi). Langkah lanjutan opsional (thumbnail, versi 16:9, jadwal posting) ada di `references/integrations.md`.
