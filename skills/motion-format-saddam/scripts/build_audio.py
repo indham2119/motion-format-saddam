@@ -39,9 +39,10 @@ def load(f):
 
 vo, ok = [], True
 for i, text in rows:
-    f = tts(i, text) if ok else None
+    ex = f'vo/{i}.mp3'
+    f = ex if os.path.exists(ex) and os.path.getsize(ex) > 1000 else (tts(i, text) if ok else None)
     if f is None:
-        if ok: print('! Edge-TTS gagal / diblok: lanjut tanpa VO (durasi diperkirakan dari jumlah kata)')
+        if ok: print('! Edge-TTS gagal / diblok: scene tanpa file vo/ dibuat tanpa suara (durasi dari jumlah kata)')
         ok = False; vo.append(np.zeros(int(len(text.split()) / 2.6 * SR)))
     else: vo.append(load(f))
 
@@ -53,6 +54,11 @@ json.dump(plan, open('plan.json', 'w'), ensure_ascii=False, indent=1)
 
 t = np.arange(N) / SR; voc = np.zeros(N)
 for v, s in zip(vo, starts): i = int((s + .12) * SR); voc[i:i + len(v)] += v[:max(0, N - i)]
+
+# envelope suara per frame (30 fps) untuk lip sync -> vo_env.json
+fr = SR // 30; nf = int(T * 30); env = np.array([np.sqrt(np.mean(voc[i*fr:(i+1)*fr]**2)) if (i+1)*fr <= N else 0 for i in range(nf)])
+ref = np.percentile(env[env > 0], 95) if (env > 0).any() else 1
+json.dump([round(float(min(1, v / ref)), 3) for v in env], open('vo_env.json', 'w'))
 
 MOODS = {  # bpm, [(bass, chord)], drums, arp
  'dark':   (84,  [(73.42,[146.83,174.61,220]),(58.27,[116.54,146.83,174.61]),(87.31,[174.61,220,261.63]),(55,[110,138.59,164.81])], 'half', False),
@@ -105,4 +111,4 @@ for spec in filter(None, a.boom.split(',')):
 mix = voc + mus * a.music_gain + sfx * .35
 fl = int(2.2 * SR); mix[N - SR - fl:N - SR] *= np.linspace(1, 0, fl); mix = mix[:int(T * SR)]; mix /= max(1, np.abs(mix).max() / .95)
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '192k', 'mix.mp3'], input=mix.astype(np.float32).tobytes())
-print(f'OK durasi {T:.1f} dtk, {len(rows)} scene, VO={"ya" if ok else "tidak"} -> plan.json, mix.mp3')
+print(f'+ vo_env.json (lip sync)'); print(f'OK durasi {T:.1f} dtk, {len(rows)} scene, VO={"ya" if ok else "tidak"} -> plan.json, mix.mp3')

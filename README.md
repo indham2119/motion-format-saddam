@@ -4,12 +4,15 @@
 
 | Contoh | Format | Gaya |
 |---|---|---|
+| [kemampuan_v22.mp4](assets/kemampuan_v22.mp4) | 9:16 · 32 dtk | Komik/manga, kuas cat, rig lentur + lip sync, multiplane + partikel |
 | [kemampuan_v21.mp4](assets/kemampuan_v21.mp4) | 9:16 · 42 dtk · motion blur | Frame-by-frame, morph, rig tulang, 3D, efek |
 | [showcase.mp4](assets/showcase.mp4) | 9:16 · 48 dtk | Neon Showcase |
 | [dijajah_350_tahun.mp4](assets/dijajah_350_tahun.mp4) | 9:16 · 1:40 · subtitle EN + 中文 | Arsip + Peta Google-style (mode debat) |
 | [danau_toba_16x9.mp4](assets/danau_toba_16x9.mp4) | 16:9 · 19 dtk · subtitle EN + 中文 | Malam Sinematik + Peta |
 
 ## Yang membuatnya beda
+Teknik yang biasanya butuh Krita, OpenToonz, Synfig, Clip Studio Paint, TVPaint, Moho, Toon Boom Harmony, Blender, atau After Effects, di sini ditiru dalam kode supaya bisa dikerjakan lewat chat. Ini bukan pengganti aplikasi-aplikasi tersebut, dan tidak menghasilkan file proyek mereka.
+
 - **VO gratis**: Edge-TTS (suara neural Microsoft, Indonesia & Inggris), otomatis per scene. VO rekaman sendiri atau ElevenLabs juga bisa dipakai.
 - **Musik & SFX otomatis**: musik latar disintesis sendiri (bebas royalti, 4 mood), whoosh di setiap transisi, boom di momen penekanan, dan volume musik turun otomatis saat ada suara.
 - **Subtitle multi-bahasa**: sampai 3 bahasa sekaligus (EN, 中文, 日本語, …), sinkron dengan VO.
@@ -22,6 +25,10 @@
   - 3D dengan three.js (cahaya, bayangan, toon shading, kamera keyframe)
   - efek motion graphics (glow, glitch, mask, light leak, kamera handheld, motion blur)
   - preview di browser (`scene.html#player`)
+  - komik & manga (panel, screentone, garis fokus, balon kata)
+  - kuas cat yang terlukis bertahap
+  - tungkai lentur (rubber-hose), lip sync dari suara, kedip, fisika pegas
+  - kamera multiplane dan partikel
 
   Detail di [`animation-toolkit.md`](skills/motion-format-saddam/references/animation-toolkit.md).
 - **motion-kit.js**: library animasi (easing, transisi, tekstur kertas/kayu/songket, stempel + layar bergetar, angka berjalan, garis yang tergambar).

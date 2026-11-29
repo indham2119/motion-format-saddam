@@ -226,5 +226,103 @@
   const baseSetup = MK.setup;
   MK.setup = (o) => { baseSetup(o); window.renderFrame = MK.render; if (/player/.test(location.hash)) addEventListener('load', () => setTimeout(MK.player, 50)); };
 
+  // =====================================================================
+  // MODUL v2.2: teknik ala Clip Studio Paint, Toon Boom Harmony, TVPaint, Moho
+  // =====================================================================
+
+  // ---------- Bend deformer / rubber-hose limb (ala Harmony curve deformer, Moho smart bones) ----------
+  /** Path tungkai melengkung dan meruncing. (x0,y0)=sendi akar, len=panjang total, a1=sudut pangkal, a2=lengkung tambahan ujung (derajat, 0=lurus ke bawah).
+   *  w0/w1 = lebar pangkal/ujung. Kembalikan {d, end:[x,y]} -> isi <path d>, taruh tangan/kaki di `end`. */
+  MK.limb = (x0, y0, len, a1, a2, w0 = 30, w1 = 22, seg = 16) => {
+    const L = [], R = [], P = []; let x = x0, y = y0;
+    for (let i = 0; i <= seg; i++) { const k = i / seg, ang = (a1 + a2 * k * k) * Math.PI / 180 + Math.PI / 2; if (i) { x += Math.cos(ang) * len / seg; y += Math.sin(ang) * len / seg; }
+      const w = MK.lerp(w0, w1, k) / 2, nx = -Math.sin(ang), ny = Math.cos(ang); L.push([x + nx * w, y + ny * w]); R.push([x - nx * w, y - ny * w]); P.push([x, y]); }
+    const pts = L.concat(R.reverse()); return { d: 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') + 'Z', end: P[P.length - 1], spine: P };
+  };
+
+  // ---------- Drawing substitution & lip sync (ala Harmony drawing swap, Moho Papagayo/switch layer) ----------
+  /** Tampilkan hanya anak dengan data-key === key (mulut, tangan, mata, ekspresi). */
+  MK.swap = (group, key) => { for (const c of group.children) c.style.display = c.dataset.key === key ? '' : 'none'; };
+  /** Lip sync dari amplitudo suara. env = array level 0..1 per frame (30 fps) dari build_audio.py (vo_env.json).
+   *  Mengembalikan kunci mulut: 'X' tutup, 'A' sedikit, 'E' sedang, 'O' lebar. */
+  MK.mouthKey = (env, t, fps = 30) => { if (!env) return 'X'; const i = Math.floor(t * fps), v = Math.max(env[i] || 0, (env[i - 1] || 0) * .6);
+    return v < .12 ? 'X' : v < .3 ? 'A' : v < .55 ? 'E' : 'O'; };
+  MK.lipsync = (group, env, t, offset = 0) => MK.swap(group, MK.mouthKey(env, t - offset));
+  /** Kedip mata otomatis (substitusi). */
+  MK.blink = (group, t, every = 3.2) => MK.swap(group, (t % every) < .12 ? 'closed' : 'open');
+
+  // ---------- Fisika pegas / follow-through (ala Moho physics & smart bones, Harmony) ----------
+  /** Nilai yang "mengejar" target(t) dengan pegas teredam: rambut, antena, ekor, telinga. Deterministik (simulasi ulang dari 0, langkah 1/120 dtk, di-cache). */
+  const springCache = {};
+  MK.spring = (id, target, t, stiff = 90, damp = 9) => {
+    let c = springCache[id]; const dt = 1 / 120;
+    if (!c || t < c.t) c = springCache[id] = { t: 0, x: target(0), v: 0 };
+    while (c.t + dt <= t) { const a = stiff * (target(c.t) - c.x) - damp * c.v; c.v += a * dt; c.x += c.v * dt; c.t += dt; }
+    return c.x;
+  };
+
+  // ---------- Kamera multiplane / parallax (ala Harmony multiplane, Moho 3D camera di layer 2D) ----------
+  /** layers: [[elemen, z], ...] z=0 dekat (gerak penuh), z=1 jauh (diam). cam: {x,y,zoom}. */
+  MK.multiplane = (layers, cam) => { for (const [node, z] of layers) { const f = 1 - z, s = 1 + (cam.zoom - 1) * f;
+    node.style.transformOrigin = '50% 50%'; node.style.transform = `translate(${-cam.x * f}px,${-cam.y * f}px) scale(${s})`; } };
+
+  // ---------- Alat komik/manga (ala Clip Studio Paint EX) ----------
+  MK.comic = {
+    /** Pola screentone (titik halftone) untuk fill SVG: panggil sekali, pakai fill="url(#tone-<id>)". */
+    tone: (svg, id = 'a', dot = 3, gap = 10, color = '#111', angle = 45) => { const d = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+      d.innerHTML = `<pattern id="tone-${id}" width="${gap}" height="${gap}" patternUnits="userSpaceOnUse" patternTransform="rotate(${angle})"><circle cx="${gap / 2}" cy="${gap / 2}" r="${dot}" fill="${color}"/></pattern>`; svg.prepend(d); return `url(#tone-${id})`; },
+    /** Garis fokus (konsentrasi) menuju titik (cx,cy). Kembalikan string <path>. */
+    focusLines: (cx, cy, rIn = 220, rOut = 1400, n = 90, seed = 3, color = '#111') => { MK.seed(seed); let d = '';
+      for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + MK.rnd() * .05, r0 = rIn * (0.8 + MK.rnd() * .6), w = .006 + MK.rnd() * .012;
+        d += `M${cx + Math.cos(a - w) * rOut} ${cy + Math.sin(a - w) * rOut} L${cx + Math.cos(a) * r0} ${cy + Math.sin(a) * r0} L${cx + Math.cos(a + w) * rOut} ${cy + Math.sin(a + w) * rOut}Z`; }
+      return `<path d="${d}" fill="${color}"/>`; },
+    /** Garis kecepatan horizontal/sejajar. */
+    speedLines: (x, y, w, h, n = 40, ang = 0, seed = 5, color = '#111') => { MK.seed(seed); let d = '';
+      for (let i = 0; i < n; i++) { const yy = y + MK.rnd() * h, l = w * (.3 + MK.rnd() * .7), xx = x + MK.rnd() * (w - l), th = 1 + MK.rnd() * 4; d += `M${xx} ${yy} L${xx + l} ${yy - th / 2} L${xx + l} ${yy + th / 2}Z`; }
+      return `<path d="${d}" fill="${color}" transform="rotate(${ang} ${x + w / 2} ${y + h / 2})"/>`; },
+    /** Balon kata: type 'round' | 'shout' (bergerigi) | 'think' (awan). tail = [x,y] ujung ekor. */
+    balloon: (cx, cy, rx, ry, tail, type = 'round', fill = '#fff', stroke = '#111') => { let body = '';
+      if (type === 'shout') { const n = 22; body = 'M' + [...Array(n)].map((_, i) => { const a = i / n * Math.PI * 2, r = i % 2 ? .78 : 1.08; return `${cx + Math.cos(a) * rx * r} ${cy + Math.sin(a) * ry * r}`; }).join(' L') + 'Z'; }
+      else if (type === 'think') { const n = 10; body = MK.blob([...Array(n)].map((_, i) => { const a = i / n * Math.PI * 2; return [cx + Math.cos(a) * rx * (i % 2 ? .86 : 1.08), cy + Math.sin(a) * ry * (i % 2 ? .86 : 1.08)]; })); }
+      else body = `M${cx - rx} ${cy} A${rx} ${ry} 0 1 1 ${cx + rx} ${cy} A${rx} ${ry} 0 1 1 ${cx - rx} ${cy}Z`;
+      const tx = tail[0], ty = tail[1], a = Math.atan2(ty - cy, tx - cx), bx = cx + Math.cos(a) * rx * .7, by = cy + Math.sin(a) * ry * .7, s = .25;
+      const tailD = type === 'think' ? `<circle cx="${MK.lerp(bx, tx, .55)}" cy="${MK.lerp(by, ty, .55)}" r="${ry * .12}"/><circle cx="${tx}" cy="${ty}" r="${ry * .07}"/>` :
+        `<path d="M${bx + Math.cos(a + 1.57) * rx * s} ${by + Math.sin(a + 1.57) * ry * s} L${tx} ${ty} L${bx + Math.cos(a - 1.57) * rx * s} ${by + Math.sin(a - 1.57) * ry * s}Z"/>`;
+      return `<g fill="${fill}" stroke="${stroke}" stroke-width="6" stroke-linejoin="round">${tailD}<path d="${body}"/>${type === 'think' ? '' : `<path d="M${bx + Math.cos(a + 1.57) * rx * s * .8} ${by + Math.sin(a + 1.57) * ry * s * .8} L${bx + Math.cos(a - 1.57) * rx * s * .8} ${by + Math.sin(a - 1.57) * ry * s * .8}" stroke="${fill}" stroke-width="10"/>`}</g>`; },
+    /** Panel komik: rects = [[x,y,w,h], ...] dengan bingkai tebal. */
+    panels: (rects, stroke = '#111', sw = 10) => rects.map(([x, y, w, h], i) => `<rect class="mk-panel" data-i="${i}" x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="${stroke}" stroke-width="${sw}"/>`).join(''),
+  };
+
+  // ---------- Kuas raster & paint-on (ala TVPaint) ----------
+  /** Lukis sapuan kuas bertekstur sepanjang titik-titik `pts` di <canvas>, sampai progress k (0..1). Deterministik.
+   *  o: {color, size, jitter, alpha, seed, taper, wet (efek cat air)} */
+  MK.paint = (ctx, pts, k, o = {}) => {
+    const n = pts.length; if (n < 2) return; const size = o.size || 26, col = o.color || '#c0392b', seed0 = o.seed || 1; let s = seed0 * 9973;
+    const r = () => (s = (s * 16807) % 2147483647) / 2147483647; const stop = Math.floor((n - 1) * MK.cl(k)), frac = (n - 1) * MK.cl(k) - stop;
+    ctx.save(); ctx.fillStyle = col; ctx.globalCompositeOperation = o.blend || 'source-over';
+    for (let i = 0; i <= stop && i < n - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], segLen = Math.hypot(x1 - x0, y1 - y0), steps = Math.max(1, Math.ceil(segLen / (size * .18))), lim = i === stop ? Math.floor(steps * frac) : steps;
+      for (let j = 0; j < lim; j++) { const u = j / steps, x = MK.lerp(x0, x1, u), y = MK.lerp(y0, y1, u), tp = o.taper === false ? 1 : Math.sin(Math.PI * MK.cl((i + u) / (n - 1) * .9 + .05));
+        const sz = size * (.55 + .45 * tp) * (.85 + r() * .3); ctx.globalAlpha = (o.alpha || .18) * (.6 + r() * .4);
+        for (let b = 0; b < 5; b++) { const jx = (r() - .5) * sz * (o.jitter || .6), jy = (r() - .5) * sz * (o.jitter || .6); ctx.beginPath(); ctx.ellipse(x + jx, y + jy, sz * (.25 + r() * .35), sz * (.18 + r() * .25), r() * 3.14, 0, 7); ctx.fill(); } } }
+    if (o.wet) { ctx.globalAlpha = .06; ctx.filter = 'blur(6px)'; ctx.lineWidth = size * 1.4; ctx.strokeStyle = col; ctx.beginPath(); pts.slice(0, stop + 1).forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.filter = 'none'; }
+    ctx.restore();
+  };
+  /** Titik-titik sapuan dari fungsi (mis. gelombang) atau path SVG: MK.pathPts(pathEl, n). */
+  MK.pathPts = (path, n = 80) => { const L = path.getTotalLength(); return [...Array(n)].map((_, i) => { const p = path.getPointAtLength(L * i / (n - 1)); return [p.x, p.y]; }); };
+
+  // ---------- Partikel (ala Moho particle layer) ----------
+  /** Emitter deterministik di <canvas>. o: {x,y,w,h (area lahir), rate, life, vx,vy, spread, gravity, size, color, shape:'dot'|'star'|'flake', seed}. */
+  MK.particles = (ctx, t, o = {}) => {
+    const rate = o.rate || 40, life = o.life || 3, seed = o.seed || 1; const h = (n, k) => { const v = Math.sin(n * 12.9898 + k * 78.233 + seed * 37.719) * 43758.5453; return v - Math.floor(v); };
+    const first = Math.max(0, Math.floor((t - life) * rate)), last = Math.floor(t * rate); ctx.save(); ctx.fillStyle = o.color || '#fff';
+    for (let i = first; i <= last; i++) { const born = i / rate, age = t - born; if (age < 0 || age > life) continue;
+      const x0 = (o.x || 0) + h(i, 1) * (o.w || 0), y0 = (o.y || 0) + h(i, 2) * (o.h || 0), vx = (o.vx || 0) + (h(i, 3) - .5) * (o.spread || 60), vy = (o.vy || 0) + (h(i, 4) - .5) * (o.spread || 60);
+      const x = x0 + vx * age + Math.sin(age * 2 + i) * (o.sway || 0), y = y0 + vy * age + .5 * (o.gravity || 0) * age * age, k = age / life, sz = (o.size || 4) * (.5 + h(i, 5));
+      ctx.globalAlpha = Math.sin(Math.PI * k) * (o.alpha || 1);
+      if (o.shape === 'star') { ctx.beginPath(); for (let j = 0; j < 8; j++) { const a = j / 8 * Math.PI * 2 + age, rr = j % 2 ? sz * .4 : sz * 1.2; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.fill(); }
+      else { ctx.beginPath(); ctx.arc(x, y, sz, 0, 7); ctx.fill(); if (o.glow) { ctx.globalAlpha *= .25; ctx.beginPath(); ctx.arc(x, y, sz * 3, 0, 7); ctx.fill(); } } }
+    ctx.restore();
+  };
+
   window.MK = MK;
 })();

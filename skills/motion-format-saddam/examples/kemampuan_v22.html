@@ -1,0 +1,111 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+body{background:#f3ecdc;font-family:'Inter Display',sans-serif;color:#141414}
+.s{position:absolute;inset:0;opacity:0;overflow:hidden;background:#f3ecdc}
+svg.full,canvas.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.chip{position:absolute;left:70px;top:230px;font:800 32px 'Inter Display';letter-spacing:2px;display:flex;gap:12px;align-items:center}
+.chip b{background:#2b59c3;color:#fff;padding:6px 14px;border-radius:8px}
+.cap{position:absolute;left:70px;right:70px;top:1330px;font-family:'Archivo Black';font-size:76px;line-height:1.02;letter-spacing:-1px}
+.cap i{font-style:normal;color:#2b59c3}
+.sub{position:absolute;left:70px;right:70px;top:1520px;font-size:36px;font-weight:600;color:#5d564b}
+</style></head><body><div id="world" style="position:absolute;inset:0">
+
+<div class="s" id="s01"><svg class="full" id="sv1">
+ <g id="P0"><rect x="70" y="300" width="940" height="470" fill="#fff" stroke="#141414" stroke-width="10"/>
+  <g clip-path="url(#cp0)"><g id="fl1"></g><circle cx="540" cy="560" r="150" fill="#fff" stroke="#141414" stroke-width="8"/>
+   <path d="M430 520 q30 -40 60 0 M590 520 q30 -40 60 0" stroke="#141414" stroke-width="10" fill="none"/>
+   <ellipse cx="460" cy="560" rx="26" ry="38" fill="#141414"/><ellipse cx="620" cy="560" rx="26" ry="38" fill="#141414"/><circle cx="468" cy="548" r="9" fill="#fff"/><circle cx="628" cy="548" r="9" fill="#fff"/>
+   <ellipse cx="540" cy="640" rx="34" ry="26" fill="#141414"/><path d="M380 600 h40 M660 600 h40" stroke="#e25555" stroke-width="10"/></g></g>
+ <g id="P1"><rect x="70" y="800" width="455" height="440" fill="#fff" stroke="#141414" stroke-width="10"/>
+  <g clip-path="url(#cp1)"><g id="sl1"></g><rect x="70" y="800" width="455" height="440" fill="url(#tone-a)" opacity=".5"/>
+   <text id="dor" x="300" y="1060" text-anchor="middle" font-family="Archivo Black" font-size="150" fill="#ffcc00" stroke="#141414" stroke-width="10" paint-order="stroke" transform="rotate(-10 300 1020)">DOR!</text></g></g>
+ <g id="P2"><rect x="555" y="800" width="455" height="440" fill="#fff" stroke="#141414" stroke-width="10"/>
+  <rect x="555" y="800" width="455" height="440" fill="url(#tone-b)" opacity=".35"/><g id="bal2"></g>
+  <text x="782" y="985" text-anchor="middle" font-family="Inter Display" font-weight="800" font-size="40" id="bt2">Panel,</text><text x="782" y="1035" text-anchor="middle" font-family="Inter Display" font-weight="800" font-size="40" id="bt3">balon kata!</text></g>
+ <g id="bal1"></g>
+ <defs><clipPath id="cp0"><rect x="75" y="305" width="930" height="460"/></clipPath><clipPath id="cp1"><rect x="75" y="805" width="445" height="430"/></clipPath></defs></svg>
+ <div class="chip"><b>01</b>KOMIK &amp; MANGA</div>
+ <div class="cap" id="c1">Panel, screentone,<br><i>garis fokus</i></div><div class="sub" id="u1">balon kata · efek bunyi · garis kecepatan</div></div>
+
+<div class="s" id="s02"><div data-tex="paper" style="position:absolute;left:70px;top:300px;width:940px;height:940px;border-radius:8px;box-shadow:0 14px 30px rgba(0,0,0,.25)"></div>
+ <canvas id="cv2" class="full" width="1080" height="1920"></canvas>
+ <div class="chip"><b>02</b>LUKISAN KUAS</div>
+ <div class="cap" id="c2">Cat air yang<br><i>dilukis bertahap</i></div><div class="sub" id="u2">kuas bertekstur · paint-on · kertas</div></div>
+
+<div class="s" id="s03" style="background:#ffd85e">
+ <svg class="full"><g id="sl3" opacity=".25"></g>
+  <g id="char">
+   <path id="legL" fill="#141414"/><path id="legR" fill="#141414"/>
+   <path d="M420 1060 Q540 1110 660 1060 L640 840 Q540 800 440 840Z" fill="#2b59c3" stroke="#141414" stroke-width="8"/>
+   <path id="armL" fill="#141414"/><path id="armR" fill="#141414"/><circle id="handL" r="34" fill="#fff" stroke="#141414" stroke-width="8"/><circle id="handR" r="34" fill="#fff" stroke="#141414" stroke-width="8"/>
+   <g id="head"><line id="ant" x1="540" y1="500" x2="540" y2="380" stroke="#141414" stroke-width="10" stroke-linecap="round"/><circle id="antB" cx="540" cy="370" r="26" fill="#e25555" stroke="#141414" stroke-width="8"/>
+    <circle cx="540" cy="640" r="160" fill="#fff" stroke="#141414" stroke-width="10"/>
+    <g id="eyes"><g data-key="open"><ellipse cx="480" cy="610" rx="22" ry="34" fill="#141414"/><ellipse cx="600" cy="610" rx="22" ry="34" fill="#141414"/><circle cx="487" cy="598" r="8" fill="#fff"/><circle cx="607" cy="598" r="8" fill="#fff"/></g>
+     <g data-key="closed"><path d="M455 615 q25 18 50 0 M575 615 q25 18 50 0" stroke="#141414" stroke-width="9" fill="none" stroke-linecap="round"/></g></g>
+    <g id="mouth" transform="translate(540 705)"><g data-key="X"><path d="M-40 0 Q0 14 40 0" stroke="#141414" stroke-width="9" fill="none" stroke-linecap="round"/></g>
+     <g data-key="A"><path d="M-36 -6 Q0 22 36 -6 Q0 6 -36 -6Z" fill="#141414"/></g>
+     <g data-key="E"><path d="M-44 -10 Q0 40 44 -10 Q0 0 -44 -10Z" fill="#141414"/><path d="M-20 14 Q0 22 20 14" stroke="#e25555" stroke-width="8"/></g>
+     <g data-key="O"><ellipse cx="0" cy="10" rx="30" ry="40" fill="#141414"/><ellipse cx="0" cy="30" rx="16" ry="12" fill="#e25555"/></g></g></g></g></svg>
+ <div class="chip"><b>03</b>RIG LENTUR &amp; LIP SYNC</div>
+ <div class="cap" id="c3">Mulut mengikuti<br><i>suara</i></div><div class="sub" id="u3">bend deformer · fisika pegas · kedip · substitusi gambar</div></div>
+
+<div class="s" id="s04" style="background:#0f1a3a">
+ <div id="L0" style="position:absolute;inset:0;background:linear-gradient(#0f1a3a,#2c3e7a 60%,#7a6aa8)"><div style="position:absolute;left:680px;top:330px;width:150px;height:150px;border-radius:50%;background:#fff6d8;box-shadow:0 0 80px #fff6d8"></div></div>
+ <svg class="full" id="L1"><path d="M-200 1000 L120 640 L360 880 L620 560 L900 860 L1180 600 L1400 1000Z" fill="#3b3f86"/></svg>
+ <svg class="full" id="L2"><path d="M-300 1100 Q100 860 400 1000 T1000 960 T1500 1100 V1920 H-300Z" fill="#26306b"/></svg>
+ <svg class="full" id="L3"><g id="trees" fill="#141b45"></g></svg>
+ <canvas id="cv4" class="full" width="1080" height="1920"></canvas>
+ <svg class="full" id="L4"><path d="M-300 1260 Q300 1180 700 1250 T1500 1240 V1920 H-300Z" fill="#0b1030"/></svg>
+ <div class="chip" style="color:#fff"><b>04</b>KAMERA MULTIPLANE</div>
+ <div class="cap" id="c4" style="color:#fff">Kedalaman &amp;<br><i style="color:#ffcc00">partikel</i></div><div class="sub" id="u4" style="color:#b9c0e6">parallax · zoom kamera · kunang-kunang</div></div>
+
+<div class="s" id="s05" style="background:#2b59c3;color:#fff">
+ <div id="list5" style="position:absolute;left:70px;top:330px;font:900 92px/1.12 'Archivo Black'"></div>
+ <div id="repo5" style="position:absolute;left:70px;right:70px;top:1180px;padding:30px 36px;border-radius:20px;background:#fff;color:#141414"><div style="font:900 60px 'Archivo Black'">motion-format-saddam</div><div style="font-size:34px;font-weight:600;color:#5d564b;margin-top:6px">github.com/indham2119/motion-format-saddam · gratis</div></div></div>
+</div>
+<script src="../scripts/motion-kit.js"></script><script>
+const PLAN=[{"id": "s01", "a": 0.0, "b": 6.5, "voDur": 1.923, "text": "komik manga panel balon kata"}, {"id": "s02", "a": 6.5, "b": 13.0, "voDur": 1.538, "text": "lukisan kuas cat air"}, {"id": "s03", "a": 13.0, "b": 19.5, "voDur": 4.632, "text": "Tapi tunggu dulu. Sejarawan lain melihatnya berbeda."}, {"id": "s04", "a": 19.5, "b": 26.0, "voDur": 1.154, "text": "kamera multiplane partikel"}, {"id": "s05", "a": 26.0, "b": 32.5, "voDur": 1.154, "text": "motion format saddam"}],ENV=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.001, 0.112, 0.827, 0.779, 0.244, 0.018, 0.793, 1.0, 0.885, 0.106, 0.389, 1.0, 1.0, 0.925, 0.601, 0.967, 0.702, 0.605, 0.867, 0.78, 0.586, 0.461, 0.443, 0.337, 0.193, 0.152, 0.16, 0.026, 0.004, 0.001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.005, 0.122, 0.231, 0.903, 0.465, 0.229, 0.746, 1.0, 0.889, 0.814, 0.906, 0.934, 0.956, 0.881, 0.814, 0.78, 0.81, 0.734, 0.682, 0.85, 0.928, 0.991, 0.909, 0.877, 0.755, 0.707, 0.71, 0.592, 0.61, 0.547, 0.316, 0.038, 0.073, 0.876, 1.0, 1.0, 0.846, 0.55, 0.794, 0.49, 0.556, 0.335, 0.498, 0.552, 0.498, 0.349, 0.392, 0.5, 0.397, 0.296, 0.18, 0.121, 0.108, 0.009, 0.004, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+MK.setup({plan:PLAN,w:1080,h:1920,progress:'#2b59c3',dust:false,vignette:.25});
+const {cl,ease,back,eio,prog,tween}=MK;
+const intro=(i,lt)=>{MK.pop(el('c'+i),lt-.3);MK.pop(el('u'+i),lt-.7)};
+// s01 manga
+const sv1=el('sv1');MK.comic.tone(sv1,'a',3,10);MK.comic.tone(sv1,'b',2.4,9,'#2b59c3');
+el('fl1').innerHTML=MK.comic.focusLines(540,560,200,800,110);el('sl1').innerHTML=MK.comic.speedLines(70,800,455,440,50,-10);
+el('bal1').innerHTML=MK.comic.balloon(870,400,110,70,[760,470],'shout')+'<text x="870" y="418" text-anchor="middle" font-family="Archivo Black" font-size="56" fill="#141414">!?</text>';
+el('bal2').innerHTML=MK.comic.balloon(782,1000,180,110,[690,1180],'round');
+MK.scene('s01',lt=>{['P0','P1','P2','bal1','bal2'].forEach((id,i)=>{const t0=[.1,1.9,3.2,.9,3.5][i],k=back(cl((lt-t0)/.4));const g=el(id);g.style.opacity=cl(k*2);g.style.transformOrigin='540px 760px';g.style.transformBox='view-box';g.style.transform=`scale(${.85+.15*k})`});
+ el('bt2').style.opacity=cl((lt-3.8)/.2);el('bt3').style.opacity=cl((lt-4.1)/.2);
+ const d=back(cl((lt-2.5)/.35));el('dor').setAttribute('transform',`rotate(-10 300 1020) translate(300 1020) scale(${d}) translate(-300 -1020)`);if(lt>2.6&&lt<3)MK.shake((1-(lt-2.6)/.4)*18);
+ MK.boil(el('fl1'),lt,{amount:3});intro(1,lt)});
+// s02 paint-on
+const cx2=el('cv2').getContext('2d');const R=(a,b,n,f)=>[...Array(n)].map((_,i)=>f(i/(n-1)));
+const STROKES=[
+ {pts:R(0,0,40,u=>[110+u*860,360+Math.sin(u*9)*6]),c:'#7fb3e6',s:90,w:1},{pts:R(0,0,40,u=>[110+u*860,450+Math.sin(u*7)*8]),c:'#9cc4ea',s:90,w:1},{pts:R(0,0,40,u=>[110+u*860,540+Math.sin(u*6)*8]),c:'#f4b183',s:80,w:1},
+ {pts:R(0,0,40,u=>[760+Math.cos(u*6.28)*60,470+Math.sin(u*6.28)*60]),c:'#ffcc00',s:50},
+ {pts:R(0,0,50,u=>[100+u*880,760-Math.abs(Math.sin(u*7))*190]),c:'#4a5aa8',s:60},{pts:R(0,0,40,u=>[100+u*880,800+Math.sin(u*10)*12]),c:'#3c4a8f',s:70},
+ {pts:R(0,0,50,u=>[100+u*880,940+Math.sin(u*5)*30]),c:'#5f9e55',s:110,w:1},{pts:R(0,0,50,u=>[100+u*880,1060+Math.sin(u*6+1)*24]),c:'#3f7d3b',s:120,w:1},
+ {pts:R(0,0,20,u=>[300+u*30,1180-u*240]),c:'#2b2b2b',s:16},{pts:R(0,0,20,u=>[330-u*60,1000+u*20]),c:'#2b2b2b',s:12},{pts:R(0,0,18,u=>[850+u*90,1180+Math.sin(u*9)*10]),c:'#141414',s:10}];
+const T0=[0,.35,.7,1.2,1.7,2.2,2.6,3,3.6,3.9,4.4],DUR=[.5,.5,.5,.6,.6,.5,.5,.5,.4,.3,.5];
+MK.scene('s02',lt=>{cx2.clearRect(0,0,1080,1920);cx2.save();cx2.beginPath();cx2.rect(70,300,940,940);cx2.clip();
+ STROKES.forEach((s,i)=>MK.paint(cx2,s.pts,ease(cl((lt-T0[i])/DUR[i])),{color:s.c,size:s.s,alpha:.2,jitter:.35,seed:i+1,wet:!!s.w&&i<3,blend:'multiply'}));cx2.restore();intro(2,lt)});
+// s03 rubber hose + lipsync + spring
+el('sl3').innerHTML=MK.comic.focusLines(540,640,420,1500,70,9,'#fff');
+MK.scene('s03',lt=>{const t=lt+PLAN[2].a,talk=ENV[Math.floor(t*30)]||0;
+ const headRot=MK.wiggle(lt,1.6,4)+talk*6,bob=Math.sin(lt*4)*6;el('head').setAttribute('transform',`translate(0 ${bob}) rotate(${headRot} 540 760)`);
+ const ant=MK.spring('ant',tt=>MK.wiggle(tt,1.6,4)*2.2+Math.sin(tt*4)*0,lt,70,5);el('ant').setAttribute('transform',`rotate(${-ant*3} 540 500)`);el('antB').setAttribute('transform',`rotate(${-ant*3} 540 500)`);
+ MK.lipsync(el('mouth'),ENV,t);MK.blink(el('eyes'),lt);
+ const g=tween([[0,0],[1,-60],[2.2,-110],[3.4,-40],[4.6,-120],[6,-20]],lt),gr=tween([[0,0],[1.5,40],[3,90],[4.5,30],[6,70]],lt);
+ const aL=MK.limb(450,860,230,30+g*.5,g*.6,34,26),aR=MK.limb(630,860,230,-30+gr*.5,gr*.6,34,26);el('armL').setAttribute('d',aL.d);el('armR').setAttribute('d',aR.d);
+ el('handL').setAttribute('cx',aL.end[0]);el('handL').setAttribute('cy',aL.end[1]);el('handR').setAttribute('cx',aR.end[0]);el('handR').setAttribute('cy',aR.end[1]);
+ const lL=MK.limb(490,1060,180,8+Math.sin(lt*4)*6,-10,32,26),lR=MK.limb(590,1060,180,-8-Math.sin(lt*4)*6,10,32,26);el('legL').setAttribute('d',lL.d);el('legR').setAttribute('d',lR.d);
+ el('sl3').setAttribute('transform',`rotate(${lt*4} 540 640)`);intro(3,lt)});
+// s04 multiplane
+let tr='';for(let i=0;i<18;i++){const x=-200+i*90+(i%3)*20,h=180+(i*37)%120;tr+=`<path d="M${x} 1180 L${x+45} ${1180-h} L${x+90} 1180Z"/>`}el('trees').innerHTML=tr;
+const cx4=el('cv4').getContext('2d');
+MK.scene('s04',lt=>{const cam={x:tween([[0,-150],[6.5,250]],lt),y:tween([[0,0],[6.5,-40]],lt),zoom:tween([[0,1],[6.5,1.25]],lt)};
+ MK.multiplane([[el('L0'),1],[el('L1'),.8],[el('L2'),.55],[el('L3'),.3],[el('cv4'),.15],[el('L4'),0]],cam);
+ cx4.clearRect(0,0,1080,1920);MK.particles(cx4,lt+3,{x:-100,y:800,w:1300,h:500,rate:14,life:4,spread:40,vy:-10,sway:30,size:4,color:'#fff3a0',glow:true,seed:4});intro(4,lt)});
+// s05
+const ITEMS=['Komik &amp; manga','Lukisan kuas','Rig lentur','Lip sync','Multiplane'];el('list5').innerHTML=ITEMS.map(t=>`<div class="it">${t}</div>`).join('');
+MK.scene('s05',lt=>{document.querySelectorAll('.it').forEach((d,i)=>MK.pop(d,lt-.2-i*.25,{dy:40}));const k=back(cl((lt-1.8)/.5));el('repo5').style.opacity=cl(k);el('repo5').style.transform=`scale(${.85+.15*k})`});
+</script></body></html>

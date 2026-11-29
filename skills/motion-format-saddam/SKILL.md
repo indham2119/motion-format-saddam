@@ -14,7 +14,7 @@ Alurnya: ide → naskah → VO → art direction → animasi HTML → render per
 - `scripts/map.mjs`: peta asli dari data Natural Earth
 - `scripts/mk3d.js`: modul 3D (three.js): model, lampu, bayangan, toon shading, kamera
 - `scripts/render.py`: HTML → MP4
-- `references/`: `styles.md` (contoh art direction), `motion-principles.md` (easing, timing, area aman), `fact-mode.md` (riset & anti-overclaim), `subtitles.md`, `integrations.md`, `animation-toolkit.md` (frame-by-frame, morph, rig tulang/IK, 3D, efek ala AE)
+- `references/`: `styles.md` (contoh art direction), `motion-principles.md` (easing, timing, area aman), `fact-mode.md` (riset & anti-overclaim), `subtitles.md`, `integrations.md`, `animation-toolkit.md` (frame-by-frame, morph, rig tulang/IK, 3D, efek ala AE, komik, lip sync, multiplane, kuas cat)
 - `examples/`: contoh scene lengkap
 
 Kalau folder `scripts/` tidak ada (skill dipasang hanya dari SKILL.md), ambil dulu: `git clone --depth 1 https://github.com/indham2119/motion-format-saddam /tmp/mfs`, lalu pakai `/tmp/mfs/skills/motion-format-saddam` sebagai `<SKILL>`. Kalau clone gagal, tulis `render.py` dari kode di bagian paling bawah, lalu kerjakan sisanya secara manual (edge-tts + ffmpeg).
@@ -52,7 +52,7 @@ Sebelum menulis HTML, tulis `style.md` singkat (5–8 baris) yang diturunkan dar
 ```bash
 python3 <SKILL>/scripts/build_audio.py naskah.txt --voice id-ID-ArdiNeural --mood dark --boom s01:2.1
 ```
-Hasilnya `plan.json` (timing per scene) dan `mix.mp3` (VO + musik yang di-duck + whoosh tiap transisi + boom). Mood: dark / epic / upbeat / calm / none. `--boom id:detik` untuk momen penekanan, samakan dengan `MK.shake`/`MK.stamp`. VO rekaman sendiri cukup ditaruh di `vo/<id>.mp3` dan tidak akan ditimpa. Kalau TTS gagal, durasi diperkirakan dari jumlah kata (sekitar 2,6 kata/dtk) dan mix berisi musik + SFX saja.
+Hasilnya `plan.json` (timing per scene), `vo_env.json` (level suara per frame untuk lip sync), dan `mix.mp3` (VO + musik yang di-duck + whoosh tiap transisi + boom). Mood: dark / epic / upbeat / calm / none. `--boom id:detik` untuk momen penekanan, samakan dengan `MK.shake`/`MK.stamp`. VO rekaman sendiri cukup ditaruh di `vo/<id>.mp3` dan tidak akan ditimpa. Kalau TTS gagal, durasi diperkirakan dari jumlah kata (sekitar 2,6 kata/dtk) dan mix berisi musik + SFX saja.
 
 ## 4. Peta (kalau perlu)
 ```bash
@@ -81,7 +81,7 @@ Aturan:
 - Selalu ada gerak sekunder selama scene tampil (drift parallax, partikel bertema, zoom 1→1,05).
 - Maksimal 6–8 kata di layar, satu kata kunci diberi warna aksen. Area aman ada di `references/motion-principles.md`.
 - Visual dibuat sendiri dari SVG, CSS, atau canvas. Tokoh nyata hanya sebagai siluet. Jangan pakai foto tokoh terkenal atau karakter berhak cipta.
-- **Teknik animasi lanjutan** (lihat `references/animation-toolkit.md`): gaya gambar tangan frame-by-frame (`MK.onTwos`, `MK.boil`, `MK.frames`), keyframe tween dan morph bentuk (`MK.tween`, `MK.morph`, `MK.blob`), karakter ber-rig tulang (`MK.rig`, `MK.pose`, `MK.ik2`, `MK.cycle.walk/wave`), 3D (`mk3d.js`), serta efek glow/glitch/mask/light leak/handheld (`MK.fx.*`). Pilih yang mendukung konsep, jangan semua sekaligus.
+- **Teknik animasi lanjutan** (lihat `references/animation-toolkit.md`): gaya gambar tangan frame-by-frame (`MK.onTwos`, `MK.boil`, `MK.frames`), keyframe tween dan morph bentuk (`MK.tween`, `MK.morph`, `MK.blob`), karakter ber-rig tulang (`MK.rig`, `MK.pose`, `MK.ik2`, `MK.cycle.walk/wave`), 3D (`mk3d.js`), efek glow/glitch/mask/light leak/handheld (`MK.fx.*`), komik/manga (`MK.comic.*`), tungkai lentur (`MK.limb`), lip sync dari suara (`MK.lipsync` + `vo_env.json`), fisika pegas (`MK.spring`), kamera multiplane (`MK.multiplane`), partikel (`MK.particles`), dan kuas cat (`MK.paint`). Pilih yang mendukung konsep, jangan semua sekaligus.
 - Mulai dari file di `examples/` yang paling dekat, tapi ganti art direction-nya.
 
 ## 6. Render & cek
